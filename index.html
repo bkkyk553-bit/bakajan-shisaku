@@ -104,6 +104,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes tip{to{transform:translateY(4px)}}
 .t.safe::after{content:"安";position:absolute;left:0;bottom:0;padding:0 2px;border-radius:0 4px 0 0;background:#0b7a3e;color:#fff;font:700 10px/1.35 "Hiragino Sans",sans-serif}#zoom .t.safe::after{font-size:14px;padding:0 3px}
 #waits .note em{display:block;font-style:normal;color:#ffd9c9}#waits .note em i{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:9px;background:#d8261a;color:#fff}
+#app[data-as="0"] .tip::before,#app[data-as="0"] .safe::after,#app[data-as="0"] .as{display:none!important}
+/* 手牌の激アツ変化 */
+#app[data-heat="1"]{--h:linear-gradient(#d8ecff,#6fb4ff);--e:#1f6fd6;--g:#4aa3ff}#app[data-heat="2"]{--h:linear-gradient(#ffd9cf,#ff7059);--e:#b3120a;--g:#ff3a22}#app[data-heat="3"]{--h:linear-gradient(#fff9c9,#ffcf1f);--e:#a86a00;--g:#ffe14a}
+#app:is([data-heat="1"],[data-heat="2"],[data-heat="3"]) :is(#hand,#zoom) .t{background:var(--h);box-shadow:inset 0 0 0 2px var(--e),0 3px 0 var(--e),0 0 12px 2px var(--g)}
+#app:is([data-heat="2"],[data-heat="3"]) :is(#hand,#zoom) .t{animation:hot .4s infinite alternate}@keyframes hot{to{filter:brightness(1.18)}}
+#app.heating :is(#hand,#zoom) .t{animation:heat .34s calc(var(--i,0)*24ms) backwards}@keyframes heat{0%{background:#f8f2df;box-shadow:none;transform:none}45%{background:#fff;transform:translateY(-9px) scaleX(.2)}100%{transform:none}}
 /* 店 = 激安チラシ */
 #items.shop{background:#ffd814;color:#1a1210;justify-content:flex-start}#items.shop button{flex-grow:1}#items.shop .none{flex-grow:0!important}
 #items.shop h2{margin:calc(-10px - env(safe-area-inset-top,0px)) -14px 4px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px;background:var(--red);color:#fff}#items.shop h2 small{padding:4px 10px;background:#1a1210;color:#ffd814;transform:rotate(2deg)}#items.shop h2 i{color:#fff}
@@ -203,7 +209,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #tools{position:absolute;z-index:10;left:6px;top:6px;display:flex;gap:6px}
 #tools button{height:44px;padding:0 14px;border-radius:22px;background:#1a0b09cc;font-weight:700;font-size:13px}
 #rec{position:absolute;inset:0;z-index:20;background:#1a0b09f7;display:none;flex-direction:column;justify-content:center;gap:12px;padding:20px 24px;overflow:auto}
-#rec.on{display:flex}#rec h2{margin:0;font:26px/1.2 var(--tel);font-weight:400}
+#rec.on{display:flex}#rec .set{display:flex;flex-direction:column;gap:10px}#rec .set .sub-btn{height:52px;width:100%}#title .big-btn{flex:none}#title .two{flex-wrap:wrap;justify-content:center}@media(max-height:620px){#title{gap:9px;padding:10px 18px}#title h1{font-size:42px}#title p{font-size:13px;line-height:1.45}#title .big-btn{height:54px}}#rec{justify-content:flex-start!important}#rec>*{flex:none}#rec #recx{position:sticky;bottom:0;margin:auto auto 0}#rec h2{margin:0;font:26px/1.2 var(--tel);font-weight:400}
 #rec table{border-collapse:collapse;width:100%}#rec td{padding:5px 0;border-bottom:1px solid #fff3}#rec td+td{text-align:right;font-weight:700}
 #rec p{margin:0;font-size:14px;color:#e6d9c2}
 
@@ -293,11 +299,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div id="items"></div>
   <div id="win"><div class="bulbs"></div><div class="row" id="wrow"></div><ul id="yaku"></ul><div id="rank"></div><div id="pts"></div></div>
   <div id="after"><p id="atext"></p><button class="big-btn" id="next"><span>次の局へ</span></button></div>
-  <div id="title"><h1>バカ<br>ジャン</h1><p>イカサマありの2人打ち麻雀。牌を鍛えるほど点は倍々に増えて、上限はありません。裏金でイカサマも買えます。15局の合計点で勝負。目指せ、1京点。</p><button class="big-btn" id="start"><span>席につく</span></button><div class="two"><button class="sub-btn" id="fresh" style="display:none">最初から</button><button class="sub-btn" id="trank">ランキング</button></div><p>音が出ます。iPhoneは消音を切ってください。</p></div>
-  <div id="tools"><button id="recb">記録</button><button id="snd" aria-pressed="true">音あり</button></div>
+  <div id="title"><h1>バカ<br>ジャン</h1><p>イカサマありの2人打ち麻雀。牌を鍛えるほど点は倍々に増えて、上限はありません。裏金でイカサマも買えます。15局の合計点で勝負。目指せ、1京点。</p><button class="big-btn" id="start"><span>席につく</span></button><div class="two"><button class="sub-btn" id="fresh" style="display:none">最初から</button><button class="sub-btn" id="trank">ランキング</button><button class="sub-btn" id="tas"></button></div><p>音が出ます。iPhoneは消音を切ってください。</p></div>
+  <div id="tools"><button id="recb">設定</button><button id="snd" aria-pressed="true">音あり</button></div>
   <div id="run"></div><div id="board"></div>
   <div id="rays"></div><div id="telop"></div><div id="sticks"></div><div id="flash"></div>
-  <div id="rec"><h2>これまでの記録</h2><table><tbody id="rt"></tbody></table><p>色は、次の牌を見てから抽選しています。牌の並びは最初に決まったまま、変えていません。金と無音は必ず当たりです。仕込みとすり替えは、書いてある通りのことだけをします。裏金はゲームの中だけのお金で、合計点には入りません。鳴きとカンはまだありません。</p><button class="big-btn" id="fx" style="font-size:18px"></button><button class="big-btn" id="as" style="font-size:18px"></button><button class="big-btn" id="recx"><span>戻る</span></button></div>
+  <div id="rec"><h2>設定と記録</h2><div class="set"><button class="sub-btn" id="fx"></button><button class="sub-btn" id="as"></button></div><table><tbody id="rt"></tbody></table><p>色は、次の牌を見てから抽選しています。牌の並びは最初に決まったまま、変えていません。金と無音は必ず当たりです。仕込みとすり替えは、書いてある通りのことだけをします。裏金はゲームの中だけのお金で、合計点には入りません。鳴きとカンはまだありません。</p><button class="big-btn" id="recx"><span>戻る</span></button></div>
 </div>
 
 <script>
@@ -988,7 +994,7 @@ async function myTurn(G, id) {
   const swapBtn = !G.full || G.wall.length < 6 ? '' : `<button class="sub-btn" id="swap" ${swapCost(G) > rec.money ? 'disabled' : ''}>すり替え<small>${swapCost(G)}両 / ${rec.money}両</small></button>`, best = Math.min(...[...info.values()].map(v => v.sh)), tp = i => info.get(ks[i]).waits.length > 0, canRi = G.left[0] > 0 ;
   const doras = all.filter(i => kindOf(i) === doraOf(kindOf(G.dora))).length + all.filter(isRed).length;
   const without = i => { const h = [...all]; h.splice(i, 1); return h.sort(byId); };
-  const tip = rec.as ? advise(G, all, info) : null;
+  const tip = advise(G, all, info);
   const cells = i => [$('hand').children[i], i === 13 ? $('zoom').lastElementChild.children[0] : $('zoom').children[i]];
   return new Promise(res => {
     const end = v => { if (!TURN) return; TURN = null; foot(''); res(v); };
@@ -999,7 +1005,7 @@ async function myTurn(G, id) {
         $('waits').innerHTML = waitsHtml(G2, canRi ? true : undefined);
         if (canRi) riichiButton('<button class="sub-btn" id="cut">切るだけ</button>').then(() => end({ cut: all[i], riichi: true })); else foot('<button class="big-btn" id="cut"><span>切る</span></button>');
       } else {
-        $('waits').innerHTML = `<div class="note">${best === 0 ? '下が青い牌を切るとテンパイ' : v.sh > best ? `これを切ると遠くなる テンパイまであと${v.sh}枚` : `テンパイまであと${v.sh}枚`}${tip && best > 0 ? `<em>${G.ri[1] && !danger(G, all[i]) ? '安全な牌' : v.sh === best ? `手が進む牌 残り${v.u}枚` : ''}${tip.i === i || kindOf(all[tip.i]) === ks[i] ? '<i>おすすめ</i>' : ''}</em>` : ''}${doras ? `<b>ドラ${doras}枚</b>` : ''}</div>`;
+        $('waits').innerHTML = `<div class="note">${best === 0 ? '下が青い牌を切るとテンパイ' : v.sh > best ? `これを切ると遠くなる テンパイまであと${v.sh}枚` : `テンパイまであと${v.sh}枚`}${tip && best > 0 ? `<em class="as">${G.ri[1] && !danger(G, all[i]) ? '安全な牌' : v.sh === best ? `手が進む牌 残り${v.u}枚` : ''}${tip.i === i || kindOf(all[tip.i]) === ks[i] ? '<i>おすすめ</i>' : ''}</em>` : ''}${doras ? `<b>ドラ${doras}枚</b>` : ''}</div>`;
         foot(swapBtn + '<button class="big-btn" id="cut"><span>切る</span></button>');
       }
       if ($('swap')) $('swap').onclick = () => TURN && end({ swap: i });
@@ -1054,7 +1060,7 @@ async function play(G) {
 }
 
 async function round() {
-  const full = !RUSH.on; sess++; TURN = null;
+  const full = !RUSH.on; sess++; TURN = null; cool();
   app.className = RUSH.on ? 'rush' : ''; $('win').classList.remove('on'); $('after').classList.remove('on'); telop(''); rays(false); drawBoss(); loose(false);
   mood(broken() >= 4 ? 'sad' : 'smug'); foot('');
   let item = ''; if (full) { if (rec.up) await levelUp(); say(rec.pot >= 2 ? 'その供託も、わしのものだ' : foe().hi[rec.rounds % 4]); item = await pickItem(); }
@@ -1065,6 +1071,19 @@ async function round() {
     await pause(350); if (await play(G) !== 'riichi') return;
   } else { await riichiButton(); G.my.push(G.out); drawHand(G, false); }
   await showdown(G);
+}
+/* 手牌の色変わり。1段ずつ上がり、その牌の本当の色で止まる。0=なし 1=青 2=赤 3=金 */
+const HEAT = { blue: 1, red: 2, gold: 3 };
+const cool = (n = 0) => { app.dataset.heat = n; app.classList.remove('heating'); };
+async function heat(to, up) {               // up: 山の牌も同時に色を変える
+  for (let n = +(app.dataset.heat || 0) + 1; n <= to; n++) {
+    [$('hand'), $('zoom')].forEach(e => e.querySelectorAll('.t').forEach((t, i) => t.style.setProperty('--i', i)));
+    if (n > 1) { S.heart(); await hold(n === 3 ? 520 : 380); }            // 昇格するかの間
+    app.classList.remove('heating'); void app.offsetWidth; app.dataset.heat = n; app.classList.add('heating'); if (up) up(['', 'blue', 'red', 'gold'][n]);
+    for (let i = 0; i < 7; i++) S.pin(i + n * 3 - 3);
+    if (n > 1) { shake(); buzz(n === 3 ? [60, 30, 120] : 50); telop(n === 3 ? '確定' : '激アツ', 'gold'); }
+    await hold([0, 330, 620, 900][n]); telop(''); app.classList.remove('heating');
+  }
 }
 async function showdown(G) {
   const N = G.left[0], chase = G.ri[1]; let left = N; plan(G); drawTable(G, left);
@@ -1093,21 +1112,21 @@ async function showdown(G) {
     const s = G.steps[t], first = t === 0;
     /* 先読み: 色がつく牌の半分は、数巡前から光り、巡目ごとに音が上がる */
     G.steps.forEach((x, j) => { if (x.saki >= 0 && x.saki <= t && j >= t) { if (x.saki === t) glow(j, 'blue'); kick(W[j], 'pulse'); S.pin((t - x.saki) * 2); } });
-    if (G.steps.some((x, j) => x.saki === t && j > t)) { say('…何か、光っておらんか'); await pause(330); }
+    if (G.steps.some((x, j) => x.saki === t && j > t)) { say('…何か、光っておらんか'); await heat(1); await pause(120); }
     left--; $('left').textContent = left;
     if (FX.on && rec[s.color]) { rec[s.color][1]++; if (s.hit) rec[s.color][0]++; }
     if (s.color === 'white' && (!first || !FX.on)) {
       W[t].className = 't gone'; putDraw(s.id); S.tap(); await pause(s.hit ? 90 : 300);
     } else {
-      if (s.saki >= 0 && s.color !== 'blue') { await hold(300); glow(t, 'red'); S.pin(9); kick(W[t], 'pulse'); await hold(300); if (s.color === 'gold') { glow(t, 'gold'); S.pin(12); kick(W[t], 'pulse'); await hold(300); } }
-      else if (s.color !== 'white') { glow(t, s.color); await hold(120); }
+      if (G.allGold || G.mute) cool(2);     // もう確定と出ているので、金だけ
+      if (HEAT[s.color]) await heat(HEAT[s.color], c => { glow(t, c); kick(W[t], 'pulse'); });
       const look = '待ち ' + G.waits.map(k => tileK(k)).join(''); let head = first && !G.mute ? '一発チャンス' : '';
       if (s.color === 'gold') { bgm(false); app.classList.add('silent'); mood('shock'); await hold(900); app.classList.remove('silent'); S.gold(); flash(); head = '確定'; }
       else if (s.color === 'red') { duck(.2); S.red(); mood('shock'); head = '激アツ 2回に1回'; buzz(80); }
       else if (s.color === 'blue') { S.blue(); head = (head ? head + ' ' : '') + '気配あり 5回に1回'; }
       const r = await peelLog({ id: s.id, color: s.color, head, look, waits: G.waits });
       if (!s.hit) { S.miss(); if (s.color === 'red') telop('ハズレ…', 'low'); await hold(s.color === 'red' ? 500 : 230); telop(''); }
-      r.close(); duck(.55);
+      r.close(); duck(.55); if (!s.hit) cool(G.steps.some((x, j) => j > t && x.saki >= 0 && x.saki <= t) ? 1 : 0);   // 外れたら戻す。次の先読みがあれば青のまま
     }
     if (s.hit) { app.classList.remove('silent'); return finishWin(G, s.id, true, first, { last: s.last }); }
     if (s.color !== 'white') mood('sweat');
@@ -1120,6 +1139,7 @@ async function showdown(G) {
 
 /* ===== 流局 ===== */
 async function endDraw(G) {
+  cool();
   bgm(false); foot(''); S.miss(); mood('smug'); say(foe().draw, 4000); telop('流局', 'low'); await pause(850);
   if (G.cry) {
     rec.cry[1]++; if (G.cry.hit) rec.cry[0]++; S.crash(); shake(); mood('shock'); say('おい、もう終わりだぞ'); telop('泣きの<br>1枚', 'gold'); await hold(1000); telop('');
@@ -1268,11 +1288,11 @@ $('snd').onclick = () => { A.on = !A.on; if (A.out) A.out.gain.value = A.on ? .7
 $('recb').onclick = () => {
   const c = n => rec[n][1] ? `${rec[n][1]}回中 ${rec[n][0]}回` : 'まだなし';
   $('rt').innerHTML = [['打った局', rec.rounds], ['上がり', rec.wins], ['相手に上がられた', rec.losses], ['持ち点', fmt(Math.max(0, rec.me))], ['最高点', fmt(rec.best) + '点'], ['削った点の合計', fmt(rec.total) + '点'], ['牌レベルの合計', Object.values(rec.lv).reduce((a, b) => a + b, 0)], ['指でめくった', rec.drag], ['タップで飛ばした', rec.skip], ['青が当たった', c('blue')], ['赤が当たった', c('red')], ['金が当たった', c('gold')], ['相手の震えが当たった', c('shake')], ['裏ドラの赤が乗った', c('ura')], ['泣きの1枚が当たった', c('cry')], ['崩壊ラッシュ', rec.rushes + '回'], ['ラッシュ最高', fmt(rec.rushBest) + '点']].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
-  $('as').innerHTML = `<span>捨て牌アシスト ${rec.as ? 'あり' : 'なし'}</span>`;
   $('fx').innerHTML = `<span>演出 ${rec.fx ? 'あり' : 'なし'}(次の局から)</span>`;
   $('rec').classList.add('on');
 };
-$('as').onclick = () => { rec.as = !rec.as; save(); $('recb').onclick(); };
+function setAs(v) { if (v !== undefined) { rec.as = v; save(); } app.dataset.as = rec.as ? 1 : 0; const t = `<span>捨て牌アシスト ${rec.as ? 'あり' : 'なし'}</span>`; $('as').innerHTML = t; if ($('tas')) $('tas').textContent = `アシスト ${rec.as ? 'あり' : 'なし'}`; }
+$('as').onclick = () => { S.tap(); setAs(!rec.as); };
 $('fx').onclick = () => { rec.fx = !rec.fx; save(); $('recb').onclick(); };
 $('recx').onclick = () => $('rec').classList.remove('on');
 document.addEventListener('visibilitychange', () => { if (A.ctx) document.hidden ? A.ctx.suspend() : A.ctx.resume(); });
@@ -1294,9 +1314,9 @@ async function finale() {
   await v;
 }
 async function main() {
-  setFoe(); if (broken() >= BREAKS.length) { newLap(); save(); }      // 倒した直後に閉じた時の続き
+  setAs(); setFoe(); if (broken() >= BREAKS.length) { newLap(); save(); }      // 倒した直後に閉じた時の続き
   drawBoss(); if (rec.r) { $('start').innerHTML = `<span>続きから(${rec.r + 1}局目)</span>`; $('fresh').style.display = ''; }
-  await new Promise(res => { $('start').onclick = () => { S.tap(); res(); }; $('fresh').onclick = () => { S.tap(); resetRun(); res(); }; $('trank').onclick = () => rankView(); }); $('title').remove();
+  await new Promise(res => { $('start').onclick = () => { S.tap(); res(); }; $('fresh').onclick = () => { S.tap(); resetRun(); res(); }; $('trank').onclick = () => rankView(); $('tas').onclick = () => { S.tap(); setAs(!rec.as); }; }); $('title').remove();
   for (;;) { if (rec.r >= RUN) await finale(); await round(); }
 }
 main();
