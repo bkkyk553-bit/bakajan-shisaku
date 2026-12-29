@@ -104,6 +104,25 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes tip{to{transform:translateY(4px)}}
 .t.safe::after{content:"安";position:absolute;left:0;bottom:0;padding:0 2px;border-radius:0 4px 0 0;background:#0b7a3e;color:#fff;font:700 10px/1.35 "Hiragino Sans",sans-serif}#zoom .t.safe::after{font-size:14px;padding:0 3px}
 #waits .note em{display:block;font-style:normal;color:#ffd9c9}#waits .note em i{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:9px;background:#d8261a;color:#fff}
+/* 店 = 激安チラシ */
+#items.shop{background:#ffd814;color:#1a1210;justify-content:flex-start}#items.shop button{flex-grow:1}#items.shop .none{flex-grow:0!important}
+#items.shop h2{margin:calc(-10px - env(safe-area-inset-top,0px)) -14px 4px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px;background:var(--red);color:#fff}#items.shop h2 small{padding:4px 10px;background:#1a1210;color:#ffd814;transform:rotate(2deg)}#items.shop h2 i{color:#fff}
+#items.shop button{position:relative;border-radius:0;background:#fff;box-shadow:0 0 0 3px #1a1210}#items.shop .tx b{color:#1a1210}#items.shop .tx{color:#1a1210}
+#items u{position:absolute;z-index:2;left:-5px;top:-6px;padding:1px 8px;background:#1a1210;color:#ffd814;font:700 12px/1.5 "Hiragino Sans",sans-serif;text-decoration:none;transform:rotate(-3deg)}
+#items.shop em,#items.lvup em{display:grid;place-items:center;width:clamp(80px,24vw,98px);height:clamp(66px,20vw,84px);margin:-8px -8px -8px 0;padding:0;border-radius:0;clip-path:polygon(50.0% 0.0%,58.2% 11.6%,68.9% 7.5%,72.3% 19.3%,85.2% 18.3%,85.1% 29.7%,95.9% 35.1%,89.0% 45.9%,98.9% 55.1%,86.1% 61.7%,93.3% 75.0%,80.1% 77.1%,77.3% 87.6%,66.0% 85.9%,59.8% 96.3%,50.0% 88.0%,40.0% 97.2%,33.5% 87.0%,21.1% 89.7%,20.8% 76.3%,6.7% 75.0%,13.9% 61.7%,3.8% 54.9%,9.7% 45.8%,4.9% 35.4%,16.0% 30.4%,14.1% 17.7%,27.7% 19.3%,30.0% 5.1%,41.6% 10.4%);background:var(--red);color:#fff;font-size:clamp(20px,6.4vw,27px);transform:rotate(-5deg)}
+#items.shop button:nth-of-type(even) em{clip-path:polygon(50.0% 0.0%,59.0% 13.6%,72.8% 6.5%,74.9% 21.9%,89.7% 22.6%,85.1% 36.7%,97.0% 44.3%,87.2% 54.5%,93.5% 66.5%,80.9% 71.3%,83.2% 87.4%,67.4% 83.2%,61.8% 97.7%,50.0% 87.5%,38.5% 96.8%,32.6% 83.2%,18.6% 85.5%,19.1% 71.3%,6.5% 66.5%,12.8% 54.5%,0.4% 44.0%,14.9% 36.7%,9.6% 22.1%,25.1% 21.9%,27.6% 7.3%,41.0% 13.6%);transform:rotate(6deg)}
+#items.shop button:disabled{background:#e6dca4}#items.shop button:disabled em{background:#8d8564;color:#fff;box-shadow:none}#items.shop button:disabled u{background:#6b6448;color:#fff}
+#items.shop .none{background:#1a1210;box-shadow:none;color:#fff}#items.shop .hit{background:#fff;transform:rotate(-1.5deg) scale(1.05);box-shadow:0 0 0 5px var(--red)}
+/* 鍛える */
+#items.lvup{background:var(--red)}#items.lvup button{box-shadow:0 5px 0 #8e1512}#items.lvup em{background:#ffd814;color:#a30d08;font-size:clamp(22px,7vw,30px)}#items.lvup em small{display:inline;font-size:.55em}#items.lvup button:nth-of-type(even) em{clip-path:polygon(50.0% 0.0%,59.0% 13.6%,72.8% 6.5%,74.9% 21.9%,89.7% 22.6%,85.1% 36.7%,97.0% 44.3%,87.2% 54.5%,93.5% 66.5%,80.9% 71.3%,83.2% 87.4%,67.4% 83.2%,61.8% 97.7%,50.0% 87.5%,38.5% 96.8%,32.6% 83.2%,18.6% 85.5%,19.1% 71.3%,6.5% 66.5%,12.8% 54.5%,0.4% 44.0%,14.9% 36.7%,9.6% 22.1%,25.1% 21.9%,27.6% 7.3%,41.0% 13.6%);transform:rotate(5deg)}
+#items.lvup em{display:flex;align-items:center;justify-content:center;height:clamp(78px,23vw,94px)}
+/* リーチ中と上がり = 電球 */
+.bulbs{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}#sb{inset:0 0 auto;height:var(--st);z-index:2}#app.riichi #sb,#win.on:not(.lose) .bulbs{display:block}#app.silent #sb{display:none}
+#app.big #sb{height:var(--big)}
+.bulbs::before,.bulbs::after{content:"";position:absolute;inset:0;--d:radial-gradient(circle,#fffbe0 0 3px,#ffc21a 3.4px 5.4px,#7a2a00 5.8px 6.8px,#0000 7.2px);background:var(--d) 0 0/32px 16px repeat-x,var(--d) 16px 100%/32px 16px repeat-x,var(--d) 0 16px/16px 32px repeat-y,var(--d) 100% 32px/16px 32px repeat-y;animation:bulb .5s steps(1) infinite}
+.bulbs::after{background-position:16px 0,0 100%,0 32px,100% 16px;animation-delay:-.25s}@keyframes bulb{50%{filter:brightness(.45)}}
+#win>.row{position:relative;z-index:3}.plate,.bubble{z-index:3}#app.riichi .plate{bottom:14px}#app.riichi .bubble{bottom:20px;right:18px}#win:not(.lose){padding-top:20px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}#win:not(.lose) #yaku{margin:0 8px}
+@media(max-height:620px){#items.shop em{height:62px;width:78px}#items.lvup em{height:78px}}
 .sub-btn small{display:block;font-size:12px;line-height:1.3;color:var(--gold)}.sub-btn:disabled{opacity:.45}.ry{color:var(--gold)}
 #items .hit{background:var(--gold);transform:scale(1.03)}
 .big-btn i{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold)}
@@ -260,6 +279,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <span class="t back" id="tehai"></span>
     <div class="plate" id="plate"></div>
   </div>
+  <div class="bulbs" id="sb"></div>
   <div class="gauge" id="gauge"><i id="bar"></i><span id="gtext"></span></div>
   <div id="table">
     <div class="river rv1"><span id="n1"></span><p id="r1"></p></div>
@@ -271,7 +291,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div id="foot"></div>
   </div>
   <div id="items"></div>
-  <div id="win"><div class="row" id="wrow"></div><ul id="yaku"></ul><div id="rank"></div><div id="pts"></div></div>
+  <div id="win"><div class="bulbs"></div><div class="row" id="wrow"></div><ul id="yaku"></ul><div id="rank"></div><div id="pts"></div></div>
   <div id="after"><p id="atext"></p><button class="big-btn" id="next"><span>次の局へ</span></button></div>
   <div id="title"><h1>バカ<br>ジャン</h1><p>イカサマありの2人打ち麻雀。牌を鍛えるほど点は倍々に増えて、上限はありません。裏金でイカサマも買えます。15局の合計点で勝負。目指せ、1京点。</p><button class="big-btn" id="start"><span>席につく</span></button><div class="two"><button class="sub-btn" id="fresh" style="display:none">最初から</button><button class="sub-btn" id="trank">ランキング</button></div><p>音が出ます。iPhoneは消音を切ってください。</p></div>
   <div id="tools"><button id="recb">記録</button><button id="snd" aria-pressed="true">音あり</button></div>
@@ -734,12 +754,12 @@ function setup(kinds) {                   // ラッシュ用: テンパイから
 }
 /* ===== 仕込み ===== 配る時だけ効く。打ち始めてからは山に触らない */
 const ITEMS = {
-  good: { cost: 4, name: '好配牌', text: 'あと1枚でテンパイの手', art: '234m', say: 'なんだ、その配牌は' },
-  stack: { cost: 5, name: '積み込み', text: '最初の4ツモで手が進む', art: '', say: '…今、山が動かなかったか' },
-  dora: { cost: 5, name: 'ドラ爆弾', text: 'ドラが3枚', art: '555p', say: 'おい、ドラが見当たらんぞ' },
-  one: { cost: 8, name: '一色', text: '同じ種類の牌が10枚', art: '123s', say: '牌の色が片寄っておらんか' },
-  gen: { cost: 4, name: '三元牌', text: '白發中が3・2・2枚', art: '567z', say: '白も發も中も出てこんな…' },
-  oya: { cost: 2, name: '親を奪う', text: 'この局は親。点が1.5倍になる', art: '1z', say: 'その席は、わしの席だ' }
+  good: { pop: '人気No.1', cost: 4, name: '好配牌', text: 'あと1枚でテンパイの手', art: '234m', say: 'なんだ、その配牌は' },
+  stack: { pop: '朝どれ', cost: 5, name: '積み込み', text: '最初の4ツモで手が進む', art: '', say: '…今、山が動かなかったか' },
+  dora: { pop: '3枚入り', cost: 5, name: 'ドラ爆弾', text: 'ドラが3枚', art: '555p', say: 'おい、ドラが見当たらんぞ' },
+  one: { pop: 'お徳用', cost: 8, name: '一色', text: '同じ種類の牌が10枚', art: '123s', say: '牌の色が片寄っておらんか' },
+  gen: { pop: '詰め合わせ', cost: 4, name: '三元牌', text: '白發中が3・2・2枚', art: '567z', say: '白も發も中も出てこんな…' },
+  oya: { pop: '1席限り', cost: 2, name: '親を奪う', text: 'この局は親。点が1.5倍になる', art: '1z', say: 'その席は、わしの席だ' }
 };
 function deal(oya, item = '') {            // 全部混ぜて13枚ずつ
   if (item === 'oya') oya = 0;
@@ -769,7 +789,7 @@ function deal(oya, item = '') {            // 全部混ぜて13枚ずつ
 /* カードを並べて1つ選ぶ。戻り値はカードの番号、選ばなければ -1 */
 function choose(title, cards, none = '', cls = '') {
   return new Promise(res => {
-    $('items').innerHTML = `<h2>${title}</h2>${cards.map((c, i) => `<button data-k="${i}" class="${c.wide ? 'wide' : ''}" ${c.off ? 'disabled' : ''}><span class="art">${c.art}</span><span class="tx"><b>${c.name}</b><span>${c.text}</span></span>${c.tag ? `<em>${c.tag}</em>` : ''}</button>`).join('')}${none ? `<button class="none" data-k="-1">${none}</button>` : ''}`;
+    $('items').innerHTML = `<h2>${title}</h2>${cards.map((c, i) => `<button data-k="${i}" class="${c.wide ? 'wide' : ''}" ${c.off ? 'disabled' : ''}>${c.pop ? `<u>${c.pop}</u>` : ''}<span class="art">${c.art}</span><span class="tx"><b>${c.name}</b><span>${c.text}</span></span>${c.tag ? `<em>${c.tag}</em>` : ''}</button>`).join('')}${none ? `<button class="none" data-k="-1">${none}</button>` : ''}`;
     $('items').className = 'on ' + cls; let done = false;
     $('items').onclick = async e => {
       const b = e.target.closest('button'); if (!b || b.disabled || done) return; done = true; const k = +b.dataset.k;
@@ -781,7 +801,7 @@ const priceOf = k => ITEMS[k].cost + 3 * (rec.buy[k] || 0);      // 同じ物は
 async function pickItem() {                // 裏金で仕込みを1つ買う
   const list = ['oya', 'good', 'gen', 'stack', 'dora', 'one'], art = k => k === 'stack' ? '<span class="t back"></span>'.repeat(3) : parse(ITEMS[k].art).map(x => tileK(x)).join('');
   const price = priceOf, off = k => k === 'oya' && !rec.oya ? '今はあなたが親' : price(k) > rec.money ? `あと${price(k) - rec.money}両 足りない` : '';
-  const i = await choose(`イカサマ屋<small>裏金 ${rec.money}両</small><i>同じ物は、買うたびに3両ずつ値上がり</i>`, list.map(k => ({ art: art(k), name: ITEMS[k].name, text: off(k) || ITEMS[k].text, tag: price(k) + '両', off: off(k) })), '買わずに打つ', 'shop');
+  const i = await choose(`イカサマ屋<small>裏金 ${rec.money}両</small><i>同じ物は、買うたびに3両ずつ値上がり</i>`, list.map(k => ({ art: art(k), name: ITEMS[k].name, text: off(k) || ITEMS[k].text, tag: price(k) + '両', pop: rec.buy[k] ? '値上げしました' : ITEMS[k].pop, off: off(k) })), '買わずに打つ', 'shop');
   if (i < 0) return ''; rec.money -= price(list[i]); rec.buy[list[i]] = (rec.buy[list[i]] || 0) + 1; S.stick(); return list[i];
 }
 /* 局が終わるたびに、牌を鍛える。bonus: 勝った後は1 */
@@ -796,7 +816,7 @@ function lvCards(bonus) {
 }
 const lvApply = c => c.ks.forEach(k => rec.lv[k] = lvOf(k) + c.n);
 async function levelUp() {
-  const cs = lvCards(rec.up - 1), i = await choose('牌を鍛えろ', cs.map(c => ({ wide: c.ks.length > 3, art: c.ks.map(k => `<span class="up">${tileK(k)}<i>${lvOf(k)}→${lvOf(k) + c.n}</i></span>`).join(''), name: `レベル+${c.n}`, text: `${c.what}<br>1枚ごとに`, tag: `点×${2 ** c.n}` })));
+  const cs = lvCards(rec.up - 1), i = await choose('牌を鍛えろ', cs.map(c => ({ wide: c.ks.length > 3, art: c.ks.map(k => `<span class="up">${tileK(k)}<i>${lvOf(k)}→${lvOf(k) + c.n}</i></span>`).join(''), name: `レベル+${c.n}`, text: `${c.what}<br>1枚ごとに`, tag: `<small>点</small>×${2 ** c.n}` })), '', 'lvup');
   lvApply(cs[i]); rec.up = 0; save();
 }
 const earn = n => { rec.money += n; rec.gain += n; };      // 裏金。点数には入らない
