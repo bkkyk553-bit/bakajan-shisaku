@@ -233,7 +233,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #table #waits{margin-top:auto}#table #hbox,#table #zoom{flex:none;width:calc(100% + 24px)}#table #hbox{margin:0 -12px}#hbox #hand{margin:0}#table #zoom{margin:-6px -12px 0}}
 @media(max-height:620px){#app{--st:24%;--zw:38px}#zoom{padding:4px 0 9px 6px}#foot{height:56px}#foot .big-btn{height:50px}#waits{min-height:42px}#waits .t{width:27px}#hand{padding:8px 6px 11px 4px}.info{padding:2px 12px}#table{gap:3px 0;padding-top:5px;padding-bottom:5px}.river p{row-gap:4px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+/* 3Dの場面 */
+#v3{position:absolute;inset:0;z-index:6;width:100%;height:100%;visibility:hidden}#vp{position:absolute;inset:0;z-index:8;display:none;touch-action:none;cursor:grab}#vp.on{display:block}
+.vt{position:absolute;z-index:8;left:0;right:0;text-align:center;pointer-events:none;font:800 21px/1.3 var(--min);color:#fff1d2;letter-spacing:.06em;display:none}body.v3 .vt{display:block}
+#vh{top:calc(3.2% + env(safe-area-inset-top,0px));font-size:clamp(22px,6.6vw,29px)}#vh.blue{color:#a9d3ff}#vh.red{color:#ff9a7a}#vh.gold{color:#ffd86a}#vh.hit{animation:vhit .3s}@keyframes vhit{from{transform:scale(1.8)}}
+#vl{top:calc(3.2% + 40px + env(safe-area-inset-top,0px));display:none;justify-content:center;align-items:center;gap:4px;padding:0 10px;font-size:15px}body.v3 #vl{display:flex}#vl:empty{display:none!important}#vl .t{width:24px;flex:0 1 24px}
+#vt{bottom:calc(3% + env(safe-area-inset-bottom,0px))}#vt i{display:block;font-style:normal;font-size:28px;line-height:1;color:#f6d797;animation:vup 1s infinite}@keyframes vup{from{transform:translateY(12px);opacity:0}50%{opacity:1}to{transform:translateY(-12px);opacity:0}}
+body.v3 #v3{visibility:visible}body.v3 :is(#stage,#table,#gauge,#sb,#tools,#run){visibility:hidden!important}body.v3 #win{display:none}
+body.v3s:not(.v3u) #win.on{display:flex;z-index:7;inset:auto 0 0;height:38%;background:none!important;padding:0 20px calc(14px + env(safe-area-inset-bottom,0px))!important;gap:4px;pointer-events:none}
+body.v3 #win .row,body.v3 #win .bulbs{display:none!important}body.v3 #pts{position:absolute;opacity:0}body.v3 #rank{order:-1;font:800 clamp(24px,7.4vw,32px)/1.15 var(--min);color:#ffd86a;letter-spacing:.08em}
+body.v3 #yaku{margin:0!important;align-content:start;grid-template-columns:1fr;gap:0 22px}body.v3 #yaku li{font:800 clamp(18px,5.4vw,22px)/1.5 var(--min);color:#fff1d2;border-bottom:1px solid #c9913f55;animation:vslam .2s cubic-bezier(.3,1.5,.5,1)}body.v3 #yaku li b{color:#ffd86a}body.v3 #yaku:has(li:nth-child(6)){grid-template-columns:1fr 1fr}body.v3 #yaku:has(li:nth-child(6)) li{font-size:clamp(15px,4.4vw,18px)}
+@keyframes vslam{from{transform:scale(2);opacity:0}}@media(max-height:620px){body.v3s:not(.v3u) #win.on{height:35%}body.v3 #yaku{grid-template-columns:1fr 1fr}body.v3 #yaku li{font-size:16px}#vl{top:calc(2% + 32px)}#vh{top:2%;font-size:20px}}
 </style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
 <div id="app">
@@ -302,6 +314,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div id="title"><h1>バカ<br>ジャン</h1><p>イカサマありの2人打ち麻雀。牌を鍛えるほど点は倍々に増えて、上限はありません。裏金でイカサマも買えます。15局の合計点で勝負。目指せ、1京点。</p><button class="big-btn" id="start"><span>席につく</span></button><div class="two"><button class="sub-btn" id="fresh" style="display:none">最初から</button><button class="sub-btn" id="trank">ランキング</button><button class="sub-btn" id="tas"></button></div><p>音が出ます。iPhoneは消音を切ってください。</p></div>
   <div id="tools"><button id="recb">設定</button><button id="snd" aria-pressed="true">音あり</button></div>
   <div id="run"></div><div id="board"></div>
+  <canvas id="v3" aria-hidden="true"></canvas><div class="vt" id="vh" role="status"></div><div class="vt" id="vl"></div><div class="vt" id="vt"></div><div id="vp"></div>
   <div id="rays"></div><div id="telop"></div><div id="sticks"></div><div id="flash"></div>
   <div id="rec"><h2>設定と記録</h2><div class="set"><button class="sub-btn" id="fx"></button><button class="sub-btn" id="as"></button></div><table><tbody id="rt"></tbody></table><p>色は、次の牌を見てから抽選しています。牌の並びは最初に決まったまま、変えていません。金と無音は必ず当たりです。仕込みとすり替えは、書いてある通りのことだけをします。裏金はゲームの中だけのお金で、合計点には入りません。鳴きとカンはまだありません。</p><button class="big-btn" id="recx"><span>戻る</span></button></div>
 </div>
@@ -504,6 +517,8 @@ function audioOn() {
     A.mus = A.ctx.createGain(); A.mus.connect(A.out);
     const b = A.ctx.createBuffer(1, A.ctx.sampleRate, A.ctx.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; A.nz = b;
+    const sr = A.ctx.sampleRate, ir = A.ctx.createBuffer(2, sr * 1.7, sr); for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length) ** 3.2; }
+    A.rev = A.ctx.createConvolver(); A.rev.buffer = ir; const rg = A.ctx.createGain(); rg.gain.value = .3; A.rev.connect(rg); rg.connect(A.out);
   }
   if (A.ctx.state !== 'running') A.ctx.resume().catch(() => {});
 }
@@ -513,12 +528,22 @@ function tone(f, { at = 0, d = .2, type = 'sine', g = .3, to = 0, bus } = {}) {
   v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + .005); v.gain.exponentialRampToValueAtTime(.0001, t + d);
   o.connect(v); v.connect(bus || A.out); o.start(t); o.stop(t + d + .02);
 }
-function noise({ at = 0, d = .1, g = .3, f = 2000, q = 1, type = 'bandpass', bus } = {}) {
+function noise({ at = 0, d = .1, g = .3, f = 2000, to = 0, q = 1, type = 'bandpass', rise = false, bus } = {}) {
   if (!A.ctx) return; const t = A.ctx.currentTime + at, s = A.ctx.createBufferSource(), fl = A.ctx.createBiquadFilter(), v = A.ctx.createGain();
-  s.buffer = A.nz; fl.type = type; fl.frequency.value = f; fl.Q.value = q; v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + d);
-  s.connect(fl); fl.connect(v); v.connect(bus || A.out); s.start(t, Math.random() * .5, d + .02);
+  s.buffer = A.nz; fl.type = type; fl.frequency.value = f; fl.Q.value = q; if (to) { fl.frequency.setValueAtTime(f, t); fl.frequency.exponentialRampToValueAtTime(to, t + d); }
+  if (rise) { v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + d * .94); v.gain.linearRampToValueAtTime(0, t + d); } else { v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + d); }
+  s.connect(fl); fl.connect(v); v.connect(bus || A.out); s.loop = d > .45; s.start(t, Math.random() * .5); s.stop(t + d + .02);
 }
 const S = {
+  boom: p => { tone(98, { d: .75 * p + .15, g: 1, to: 25 }); tone(210, { d: .16, g: .55 * p, to: 52 }); noise({ d: .05, g: .8 * p, f: 3800, type: 'highpass' }); noise({ d: .5 * p + .1, g: .9 * p, f: 420, to: 90, q: .5, type: 'lowpass' }); if (A.rev) { noise({ d: .12, g: .7 * p, f: 900, q: .5, bus: A.rev }); tone(140, { d: .25, g: .7 * p, to: 50, bus: A.rev }); } },
+  clack: i => { noise({ d: .035, g: .5, f: 2500 + i * 70, q: 3 }); tone(760 + i * 22, { d: .045, type: 'triangle', g: .2 }); },
+  whoosh: () => noise({ d: .22, g: .4, f: 500, to: 3400, q: .9, rise: true }),
+  rise: d => { noise({ d, g: .4, f: 220, to: 5200, q: 1.1, rise: true }); tone(70, { d, type: 'sawtooth', g: .12, to: 420 }); },
+  hush: () => noise({ d: .1, g: .12, f: 1400, to: 300, q: 1 }),
+  coin: () => { const f = 2350 * 2 ** ([0, 2, 4, 7, 9, 12][Math.floor(Math.random() * 6)] / 12); tone(f, { d: .16, g: .055, type: 'triangle', bus: A.rev }); tone(f, { d: .07, g: .07 }); tone(f * 2.76, { d: .05, g: .035 }); },
+  drone: p => { if (!A.ctx) return; const t = A.ctx.currentTime; if (!p || p < .02) { if (A.dr) { A.dr.v.gain.setTargetAtTime(0, t, .02); A.dr.o.forEach(o => o.stop(t + .15)); A.dr = null; } return; }
+    if (!A.dr) { const v = A.ctx.createGain(), f = A.ctx.createBiquadFilter(); f.type = 'lowpass'; v.gain.value = 0; f.connect(v); v.connect(A.out); A.dr = { v, f, o: [0, 7].map(c => { const o = A.ctx.createOscillator(); o.type = 'sawtooth'; o.detune.value = c * 3; o.connect(f); o.start(); return o; }) }; }
+    A.dr.o.forEach((o, i) => o.frequency.setTargetAtTime((55 + p * p * 95) * (i ? 1.5 : 1), t, .04)); A.dr.f.frequency.setTargetAtTime(160 + p * 1500, t, .04); A.dr.v.gain.setTargetAtTime(p * .17, t, .04); },
   tap: () => { noise({ d: .05, g: .5, f: 2600, q: 2 }); tone(900, { d: .04, g: .12 }); },
   slam: () => { noise({ d: .22, g: 1, f: 900, q: .6 }); tone(170, { d: .4, g: .9, to: 38 }); tone(1800, { d: .05, g: .2 }); },
   rub: () => noise({ d: .035, g: .16, f: 3600 + Math.random() * 900, q: 3 }),
@@ -652,6 +677,21 @@ const FOES = [
     { el: 'kA', name: 'まばゆい後光', tel: '後光は、蛍光灯', say: '丸型32ワットじゃ' }, { el: 'kB', name: '純白の翼', tel: '翼は、油揚げ', say: '下味は、ついておる' }, { el: 'kC', name: '神の姿', tel: '神は、ちくわだった', say: '穴から、見ておるぞ' }] }];
 let foeNow = -1; const foe = () => FOES[rec.lap % FOES.length], foeTitle = () => (rec.lap >= FOES.length ? '真・'.repeat(Math.min(3, Math.floor(rec.lap / FOES.length))) : '') + foe().title;
 function setFoe() { if (foeNow === rec.lap) return; foeNow = rec.lap; BREAKS = foe().breaks; SVG0.innerHTML = foe().art() + (foe().art === FOES[0].art ? '' : PHONE); SVG0.setAttribute('aria-label', foeTitle()); }
+
+/* ===== 3Dの場面 ===== 読み込めた端末だけ。V3.on の間は、画面全体が3D */
+let V3 = null; const v3 = () => V3 && (V3.on || V3.ok && FX.on) ? V3 : null;
+const card = id => { const k = kindOf(id), l = lvOf(k); return { k, red: isRed(id), lv: l >= 7 ? 3 : l >= 3 ? 2 : l ? 1 : 0 }; };
+if (location.protocol.startsWith('http') && !/[?&]2d\b/.test(location.search)) addEventListener('load', () => setTimeout(() => import('./stage3d.js?v=12').then(m => m.createStage({ face, S, buzz, dry: !!window.V3DRY })).then(v => V3 = v).catch(e => console.warn('3Dなしで続けます', e)), 60));
+const winLv = pts => { const q = pts / step(); return q >= 6 ? 3 : q >= 1.5 ? 2 : q >= .6 ? 1 : 0; };      // 相手にとって大きい手ほど、当たった瞬間から別物にする
+const suitTold = (id, waits) => waits.some(w => suit(w) === suit(kindOf(id))) ? ['萬子だ…!', '筒子だ…!', '索子だ…!', '字牌だ…!'][suit(kindOf(id))] : '';
+/* 色変わり → 落ちる → 指でめくる → 結果。o: { hand, id, n(0白1青2赤3金), from, head, look, waits, hit, word, lv } */
+async function peel3(v, o) {
+  if (!v.on) await v.open(o.hand.map(card), o.n ? 'reach' : 'drop', Math.min(o.from || 0, o.n));
+  if (o.n) await v.promote(o.n);
+  await v.drop(card(o.id), o.n);
+  const r = await v.peek({ head: o.head, look: o.look, tint: ['', 'blue', 'red', 'gold'][o.n], told: o.waits && suitTold(o.id, o.waits) }); rec[r.dragged ? 'drag' : 'skip']++;
+  await v.reveal({ hit: o.hit, word: o.word, lv: o.lv, v: r.v, dragged: r.dragged, keep: o.keep });
+}
 
 /* 指でずらしてめくる。戻り値: 指でめくったら true、タップで即めくりなら false */
 function peel({ id, color = 'white', head = '', look = '', ura = false, waits = [] }) {
@@ -1089,11 +1129,13 @@ async function showdown(G) {
   const N = G.left[0], chase = G.ri[1]; let left = N; plan(G); drawTable(G, left);
   foot(`<div id="wall" style="grid-template-columns:repeat(${Math.max(N, 12)},minmax(0,1fr));gap:${N > 14 ? 2 : 4}px">` + Array(N).fill('<span class="t back"></span>').join('') + '</div>');
   const W = [...document.querySelectorAll('#wall .t')], glow = (i, c) => { W[i].classList.remove('blue', 'red', 'gold'); W[i].classList.add(c); };
-  app.classList.add('riichi'); mood('sweat'); loose(true); sureBreak(G); shake();
+  app.classList.add('riichi'); mood('sweat'); loose(true); sureBreak(G); if (!v3()) shake();
   if (G.mute) { app.classList.add('silent'); telop('……', 'low'); say('…なんだ、この静けさは'); await hold(1300); telop(''); }
   else {
-    S.slam(); buzz([60, 30, 60]); flash(); telop(G.dbl[0] ? 'ダブル<br>リーチ' : 'リーチ'); say(chase ? 'わしに勝てると思うか' : 'ほう…待ちは見えておる');
-    await hold(sess > 3 ? 500 : 800); telop(''); bgm(true);
+    const v = v3(), sl = () => say(chase ? 'わしに勝てると思うか' : 'ほう…待ちは見えておる');
+    if (v) { await v.riichi(G.hand.map(card), G.dbl[0] ? 'ダブル\nリーチ' : 'リーチ'); sl(); }
+    else { S.slam(); buzz([60, 30, 60]); flash(); telop(G.dbl[0] ? 'ダブル<br>リーチ' : 'リーチ'); sl(); await hold(sess > 3 ? 500 : 800); telop(''); }
+    bgm(true);
     if (G.allGold) { bgm(false); for (let i = 0; i < N; i++) { glow(i, 'gold'); S.pin(i); await hold(55); } S.gold(); rays(true); telop('全牌 金<br>上がり確定', 'gold'); mood('shock'); await hold(1500); telop(''); rays(false); bgm(true); }
   }
   /* 帝王の番。手が震えたら、当たり牌かもしれない。局が終わったら true */
@@ -1118,6 +1160,14 @@ async function showdown(G) {
     if (s.color === 'white' && (!first || !FX.on)) {
       W[t].className = 't gone'; putDraw(s.id); S.tap(); await pause(s.hit ? 90 : 300);
     } else {
+      const v = v3();
+      if (v) {
+        const n = HEAT[s.color] || 0; duck(.2); if (n === 3 || G.mute) bgm(false); if (n) glow(t, s.color); mood(n > 1 ? 'shock' : 'sweat');
+        await peel3(v, { hand: G.hand, id: s.id, n, from: G.allGold ? 2 : +app.dataset.heat, waits: G.waits, look: '待ち ' + G.waits.map(k => tileK(k)).join(''),
+          head: n === 3 ? '確定' : n === 2 ? '激アツ 2回に1回' : n === 1 ? (first && !G.mute ? '一発チャンス ' : '') + '気配あり 5回に1回' : first && !G.mute ? '一発チャンス' : '……',
+          hit: s.hit, word: first ? '一発\nツモ' : 'ツモ', lv: s.hit ? winLv(score(G, s.id, true, first, 0, { last: s.last }).pts) : 0 });
+        if (!s.hit) { cool(G.steps.some((x, j) => j > t && x.saki >= 0 && x.saki <= t) ? 1 : 0); await v.close(); duck(.55); }
+      } else {
       if (G.allGold || G.mute) cool(2);     // もう確定と出ているので、金だけ
       if (HEAT[s.color]) await heat(HEAT[s.color], c => { glow(t, c); kick(W[t], 'pulse'); });
       const look = '待ち ' + G.waits.map(k => tileK(k)).join(''); let head = first && !G.mute ? '一発チャンス' : '';
@@ -1127,6 +1177,7 @@ async function showdown(G) {
       const r = await peelLog({ id: s.id, color: s.color, head, look, waits: G.waits });
       if (!s.hit) { S.miss(); if (s.color === 'red') telop('ハズレ…', 'low'); await hold(s.color === 'red' ? 500 : 230); telop(''); }
       r.close(); duck(.55); if (!s.hit) cool(G.steps.some((x, j) => j > t && x.saki >= 0 && x.saki <= t) ? 1 : 0);   // 外れたら戻す。次の先読みがあれば青のまま
+      }
     }
     if (s.hit) { app.classList.remove('silent'); return finishWin(G, s.id, true, first, { last: s.last }); }
     if (s.color !== 'white') mood('sweat');
@@ -1143,8 +1194,10 @@ async function endDraw(G) {
   bgm(false); foot(''); S.miss(); mood('smug'); say(foe().draw, 4000); telop('流局', 'low'); await pause(850);
   if (G.cry) {
     rec.cry[1]++; if (G.cry.hit) rec.cry[0]++; S.crash(); shake(); mood('shock'); say('おい、もう終わりだぞ'); telop('泣きの<br>1枚', 'gold'); await hold(1000); telop('');
-    const r = await peelLog({ id: G.cry.id, color: 'red', head: '山の次の牌 2回に1回', look: '待ち ' + G.waits.map(k => tileK(k)).join(''), waits: G.waits });
-    r.close(); if (G.cry.hit) return finishWin(G, G.cry.id, true, false);
+    const v = v3(), look = '待ち ' + G.waits.map(k => tileK(k)).join(''), head = '山の次の牌 2回に1回';
+    if (v) { await peel3(v, { hand: G.hand, id: G.cry.id, n: 2, head, look, waits: G.waits, hit: G.cry.hit, word: 'ツモ', lv: G.cry.hit ? winLv(score(G, G.cry.id, true, false).pts) : 0 }); if (!G.cry.hit) await v.close(); }
+    else { const r = await peelLog({ id: G.cry.id, color: 'red', head, look, waits: G.waits }); r.close(); }
+    if (G.cry.hit) return finishWin(G, G.cry.id, true, false);
     S.miss(); telop('届かず…', 'low'); mood('smug'); await pause(600);
   }
   telop(''); loose(false); app.classList.remove('riichi'); rec.rounds++; if (!RUSH.on) { rec.up = 1; rec.r++; earn(3); }
@@ -1182,7 +1235,7 @@ async function bossWin(G, id, tsumo, R, hand) {
   save(); drawBoss(); app.classList.add('big'); after(`${fmt(cost)}点 取られた`, `あなたの残り ${fmt(rec.me)}点${G.oya ? `。${foe().s}の親が続く` : `。次は${foe().s}の親`}`); await click('next');
 }
 
-const setPts = (el, n) => { const t = fmt(n); $(el).innerHTML = t + '<small>点</small>'; $(el).style.fontSize = t.length > 6 ? `min(${(el === 'pts' ? 66 : 50)}px,${(88 / (t.length * 1.0 + 1)).toFixed(1)}vw)` : ''; };
+const setPts = (el, n) => { const t = fmt(n); if (el === 'pts' && V3 && V3.on && n > 0) V3.points(t + '点'); $(el).innerHTML = t + '<small>点</small>'; $(el).style.fontSize = t.length > 6 ? `min(${(el === 'pts' ? 66 : 50)}px,${(88 / (t.length * 1.0 + 1)).toFixed(1)}vw)` : ''; };
 async function count(from, to, ms = 260, el = 'pts') {     // 倍々で増えるので、数字も倍々で回す
   const t0 = performance.now(), a = Math.max(100, from);
   return new Promise(r => { const f = () => { const k = Math.min(1, (performance.now() - t0) / ms); setPts(el, k < 1 ? Math.round(a * (to / a) ** k / 100) * 100 : to); k < 1 ? requestAnimationFrame(f) : r(); }; if (to > 0 && isFinite(to)) f(); else { setPts(el, to); r(); } });
@@ -1190,53 +1243,65 @@ async function count(from, to, ms = 260, el = 'pts') {     // 倍々で増える
 async function finishWin(G, id, tsumo, ippatsu, o = {}) {
   foot(''); TURN = null; const oya = G.oya === 0; bgm(false);
   const R = score(G, id, tsumo, ippatsu, 0, o), all = [...G.hand, id], word = tsumo ? (ippatsu ? '一発<br>ツモ' : 'ツモ') : 'ロン';
-  /* 帝王にとって大きい手ほど、当たった瞬間から別物にする */
-  const q0 = R.pts / step(), lv = q0 >= 6 ? 3 : q0 >= 1.5 ? 2 : q0 >= .6 ? 1 : 0; mood('shock');
-  if (lv === 3) { app.classList.add('silent'); await hold(500); S.low(); await hold(700); app.classList.remove('silent'); rays(true); S.win(); S.up(); flash(); shake(); sticks(46); buzz([200, 60, 300]); telop(word, 'gold huge'); await hold(1200); }
+  const lv = winLv(R.pts), v = v3(); mood('shock');
+  if (v) { if (!v.on) await v.strike(G.hand.map(card), card(id), word.replace('<br>', '\n'), lv, tsumo ? '' : 'foe'); }
+  else if (lv === 3) { app.classList.add('silent'); await hold(500); S.low(); await hold(700); app.classList.remove('silent'); rays(true); S.win(); S.up(); flash(); shake(); sticks(46); buzz([200, 60, 300]); telop(word, 'gold huge'); await hold(1200); }
   else if (lv === 2) { S.win(); S.fan(); flash(); shake(); sticks(22); buzz([80, 40, 160]); telop(word, 'gold'); await hold(1100); }
   else if (lv === 1) { S.win(); flash(); shake(); telop(word, 'gold'); await hold(850); }
   else { S.slam(); telop(word); await hold(500); }
   telop(''); rays(false);
-  $('wrow').innerHTML = G.hand.map(i => tile(i)).join('') + tile(id, 'hit'); $('yaku').innerHTML = ''; $('rank').textContent = ''; setPts('pts', 0); $('win').classList.remove('lose'); $('win').classList.add('on');
+  $('wrow').innerHTML = G.hand.map(i => tile(i)).join('') + tile(id, 'hit'); $('yaku').innerHTML = ''; $('rank').textContent = ''; setPts('pts', 0); $('win').classList.remove('lose'); $('win').classList.add('on'); if (v) { await v.score(); }
   const line = (a, b) => $('yaku').insertAdjacentHTML('beforeend', `<li>${a}<b>${b}</b></li>`);
   let han = 0, cur = 0, rank = '', n = 0;
-  const up = async ms => { const q = pointsOf(han, R.fu, 0, oya); await count(cur, q.pts, ms); cur = q.pts; if (q.rank !== rank) { rank = q.rank; $('rank').textContent = `${han}翻 ${rank}`; kick($('rank'), 'shake'); S.slam(); await pause(120); } else if (rank) $('rank').textContent = `${han}翻 ${rank}`; };
+  const up = async ms => { const q = pointsOf(han, R.fu, 0, oya); await count(cur, q.pts, ms); cur = q.pts; if (q.rank !== rank) { rank = q.rank; $('rank').textContent = `${han}翻 ${rank}`; kick($('rank'), 'shake'); S.slam(); if (v) v.punch(6, true); await pause(120); } else if (rank) $('rank').textContent = `${han}翻 ${rank}`; };
   await pause(220);
   for (const [name, h] of R.yaku) {
     if (name === '牌レベル') continue;
-    if (h === 13) { rays(true); S.up(); flash(); shake(); sticks(46); telop(name, 'gold huge'); await hold(1300); telop(''); rays(false); }
-    line(name, h + '翻'); han += h; S.yaku(n); buzz(15); await up(n < 2 ? 200 : 110); await pause(n < 2 ? 240 : 80); n++;
+    if (h === 13 && v) await v.text(name, 'red', 900, true);
+    else if (h === 13) { rays(true); S.up(); flash(); shake(); sticks(46); telop(name, 'gold huge'); await hold(1300); telop(''); rays(false); }
+    line(name, h + '翻'); han += h; S.yaku(n); buzz(15); if (v) { S.boom(Math.min(1, .35 + n * .08)); v.punch(n); } await up(n < 2 ? 200 : 110); await pause(n < 2 ? 240 : 80); n++;
   }
   /* 鍛えた牌が1枚ずつ弾けて、点が倍々になる */
   const pops = all.map((x, i) => [i, lvOf(kindOf(x))]).filter(x => x[1]);
   if (pops.length) {
     line('牌レベル', '0翻'); const b = $('yaku').lastElementChild.querySelector('b'); let sum = 0, j = 0;
-    for (const [i, l] of pops) { const e = $('wrow').children[i]; kick(e, 'popt'); han += l; sum += l; b.textContent = sum + '翻'; S.pin(j * 2); buzz(12); await up(Math.max(90, 230 - j * 14)); await pause(Math.max(20, 130 - j * 10)); j++; }
-    if (sum >= 8) { S.up(); shake(); sticks(Math.min(46, sum)); } await pause(250);
+    for (const [i, l] of pops) { const e = $('wrow').children[i]; kick(e, 'popt'); han += l; sum += l; b.textContent = sum + '翻'; S.pin(j * 2); buzz(12); if (v) { S.boom(.35 + Math.min(.5, j * .04)); v.pop(i, l); } await up(Math.max(90, 230 - j * 14)); await pause(Math.max(20, 130 - j * 10)); j++; }
+    if (sum >= 8) { S.up(); if (v) { S.boom(1); v.punch(12, true); } else { shake(); sticks(Math.min(46, sum)); } } await pause(250);
   }
   await unitUp(cur);
   if (G.ri[0]) {                          // 裏ドラはリーチした時だけ。めくる前に期待度が見える
     const U = planUra(G, all); let head = '裏ドラ 1枚で2倍';
-    if (U.phone) { S.phone(); $('phone').style.opacity = 1; mood('shock'); telop('母から着信<br>裏ドラ確定', 'gold'); say('母ちゃん、今はだめだ!', 3000); await hold(1700); telop(''); $('phone').style.opacity = ''; head = '確定 1枚で2倍'; }
+    if (U.phone && v) { S.phone(); await v.text('母から着信\n裏ドラ確定', 'gold', 1100); head = '確定 1枚で2倍'; }
+    else if (U.phone) { S.phone(); $('phone').style.opacity = 1; mood('shock'); telop('母から着信<br>裏ドラ確定', 'gold'); say('母ちゃん、今はだめだ!', 3000); await hold(1700); telop(''); $('phone').style.opacity = ''; head = '確定 1枚で2倍'; }
+    else if (v) { if (U.color === 'gold') { S.gold(); head = '確定 1枚で2倍'; } else if (U.color === 'red') head = '裏ドラ激アツ 3回に2回'; }
     else if (U.color === 'gold') { app.classList.add('silent'); await hold(600); app.classList.remove('silent'); S.gold(); head = '確定 1枚で2倍'; }
     else if (U.color === 'red') { S.red(); head = '裏ドラ激アツ 3回に2回'; }
     if (U.color === 'red') { rec.ura[1]++; if (U.n) rec.ura[0]++; }
-    const u = await peelLog({ id: G.ura, ura: true, color: U.color, head, look: 'この牌なら乗る ' + U.need.map(k => tileK(k)).join('') });
+    const look = 'この牌なら乗る ' + U.need.map(k => tileK(k)).join('');
+    if (v) {
+      const n = { red: 2, gold: 3 }[U.color] || 0; await v.ura(card(G.ura), n); const r = await v.peek({ head, look, tint: ['', '', 'red', 'gold'][n] }); rec[r.dragged ? 'drag' : 'skip']++;
+      await v.reveal({ hit: !!U.n, word: `裏ドラ\n点が${2 ** U.n}倍`, lv: Math.min(3, U.n), v: r.v, dragged: r.dragged, keep: true }); await v.uraDone(U.n);
+      if (U.n) { line('裏ドラ', U.n + '翻'); han += U.n; await up(500); S.slam(); S.boom(1); v.punch(12, true); await pause(350); await unitUp(cur); }
+    } else {
+    const u = await peelLog({ id: G.ura, ura: true, color: U.color, head, look });
     if (U.n) { S.up(); shake(); sticks(14 * U.n); buzz([50, 30, 120]); telop(`裏${U.n > 1 ? U.n : ''}<br>点が${2 ** U.n}倍`, 'gold'); await hold(900); u.close(); telop(''); line('裏ドラ', U.n + '翻'); han += U.n; await up(500); S.slam(); await pause(350); await unitUp(cur); }
     else { S.miss(); await hold(300); u.close(); await pause(150); }
+    }
   }
   if (!RUSH.on) {
-    const v = potVal(); if (v) { S.stick(); line([rec.pot && `供託 ${rec.pot}本`, rec.honba && `${rec.honba}本場`].filter(Boolean).join(' '), `+${fmtS(v)}`); sticks(rec.pot * 4 + 2); await count(cur, cur + v, 400); cur += v; await pause(400); }
+    const v = potVal(); if (v) { S.stick(); line([rec.pot && `供託 ${rec.pot}本`, rec.honba && `${rec.honba}本場`].filter(Boolean).join(' '), `+${fmtS(v)}`); if (V3 && V3.on) { S.boom(.6); V3.punch(7); } else sticks(rec.pot * 4 + 2); await count(cur, cur + v, 400); cur += v; await pause(400); }
     rec.me += cur; rec.pot = 0; rec.up = 2; earn(6); if (oya) rec.honba++; else { rec.honba = 0; rec.oya = 0; }
   }
+  if (v) { S.boom(1); S.gold(); v.punch(14, true); await pause(lv > 1 ? 1100 : 700); }
   rec.rounds++; if (!RUSH.on) rec.r++; rec.wins++; rec.best = Math.max(rec.best, cur); rec.sum += cur; rec.top = Math.max(rec.top || 0, cur);
+  if (v) await v.close();
   if (RUSH.on) return rushWin(cur);
   await damage(cur); await click('next');
   if (broken() >= BREAKS.length) await startRush();
 }
 /* 初めての単位に届いたら告知する */
 async function unitUp(n) {
-  const u = isFinite(n) ? unitOf(n) : 17; if (u <= rec.unit) return; rec.unit = u; rays(true); S.up(); S.fan(); flash(); shake(); sticks(46); buzz([100, 40, 200]); telop(`${UNITS[u]}<br>突破`, 'gold huge'); await hold(1300); telop(''); rays(false);
+  const u = isFinite(n) ? unitOf(n) : 17; if (u <= rec.unit) return; rec.unit = u; if (V3 && V3.on) { buzz([100, 40, 200]); S.fan(); return V3.text(`${UNITS[u]}\n突破`, 'gold', 950, true); } rays(true); S.up(); S.fan(); flash(); shake(); sticks(46); buzz([100, 40, 200]); telop(`${UNITS[u]}<br>突破`, 'gold huge'); await hold(1300); telop(''); rays(false);
 }
 function hit(pts) {                      // 見栄を削る。残った分は次の見栄へ
   let d = pts; const N = BREAKS.length; while (rec.brk < N && d >= rec.hp) { d -= rec.hp; rec.brk++; rec.n++; rec.hp = step(); } if (rec.brk < N) rec.hp -= d;
@@ -1295,7 +1360,7 @@ function setAs(v) { if (v !== undefined) { rec.as = v; save(); } app.dataset.as 
 $('as').onclick = () => { S.tap(); setAs(!rec.as); };
 $('fx').onclick = () => { rec.fx = !rec.fx; save(); $('recb').onclick(); };
 $('recx').onclick = () => $('rec').classList.remove('on');
-document.addEventListener('visibilitychange', () => { if (A.ctx) document.hidden ? A.ctx.suspend() : A.ctx.resume(); });
+document.addEventListener('visibilitychange', () => { if (A.ctx) document.hidden ? (S.drone(0), A.ctx.suspend()) : A.ctx.resume(); });
 /* ===== 15局勝負とランキング(この端末の中だけ)===== */
 function resetRun() { Object.assign(rec, { lv: {}, money: 8, gain: 0, buy: {}, lap: 0, brk: 0, n: 0, r: 0, sum: 0, top: 0, up: 0, unit: 1, me: START, pot: 0, honba: 0, oya: 0 }); rec.hp = step(); stage.classList.remove('b1', 'b2', 'b3', 'b4', 'b5'); save(); }
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
