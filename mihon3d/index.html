@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>バカジャン 見本</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>バカジャン 見本2</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@800&display=swap">
 <style>
-:root{--tel:"Dela Gothic One","Hiragino Sans",sans-serif;--min:"Shippori Mincho B1","Hiragino Mincho ProN",serif}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;height:100dvh;margin:0;overflow:hidden;background:#12070a;color:#fff6e2;font:700 15px/1.5 "Hiragino Sans",sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
-#app{position:relative;height:100%;max-width:480px;margin:auto;overflow:hidden;touch-action:none}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#fx{pointer-events:none}#app.shake{animation:sh .32s}@keyframes sh{20%{transform:translate(-7px,9px)}40%{transform:translate(6px,-7px)}60%{transform:translate(-4px,4px)}80%{transform:translate(2px,-2px)}}
-#tabs{position:absolute;z-index:5;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:6px}#tabs button{flex:1;height:50px;border:0;border-radius:12px;background:#0009;color:#fff6e2;font:700 14px/1.25 "Hiragino Sans",sans-serif;box-shadow:inset 0 0 0 2px #fff4}#tabs button[aria-pressed=true]{background:#ffd814;color:#1a1210;box-shadow:none}
-#go{position:absolute;z-index:5;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(82%,330px);height:62px;border:0;border-radius:31px;background:#fff;color:#8e1512;font:400 24px/1 var(--tel);box-shadow:0 5px 0 #0007}#go[hidden]{display:none}
-#hint{position:absolute;z-index:5;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));text-align:center;font-size:18px;text-shadow:0 0 6px #000,0 0 6px #000;opacity:0;transition:opacity .2s;pointer-events:none}#hint.on{opacity:1}
-#telop{position:absolute;z-index:4;left:0;right:0;top:21%;text-align:center;font:400 clamp(60px,20vw,92px)/1 var(--tel);color:#ffdf3d;-webkit-text-stroke:10px #5c1c00;paint-order:stroke fill;transform:rotate(-5deg);pointer-events:none;opacity:0}#telop.on{opacity:1;animation:tp .28s cubic-bezier(.2,1.6,.4,1)}@keyframes tp{from{transform:rotate(-5deg) scale(2.6);opacity:0}}
-#vg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 62% at 50% 48%,#0000 45%,#000b)}
-#pts{position:absolute;z-index:4;left:0;right:0;top:20%;text-align:center;font:400 clamp(34px,11vw,50px)/1 var(--tel);-webkit-text-stroke:8px #1a0b09;paint-order:stroke fill;pointer-events:none}
-#fl{position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none}#fl.on{animation:fl .35s}@keyframes fl{from{opacity:.7}}
-</style></head><body><div id="app"><canvas id="c3"></canvas><canvas id="c2"></canvas><div id="vg"></div><canvas id="fx"></canvas><div id="fl"></div><div id="telop"></div><div id="pts"></div>
-<div id="tabs"><button data-m="a">A<br>3Dの牌</button><button data-m="b">B<br>光と粒</button><button data-m="c">A+B<br>両方</button></div><div id="hint">牌を上にはじいて めくる</div><button id="go">リーチ</button></div>
+:root{--tel:"Dela Gothic One","Hiragino Sans",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;height:100dvh;margin:0;overflow:hidden;background:#050203;color:#fff6e2;font:700 15px/1.5 "Hiragino Sans",sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#app{position:relative;height:100%;max-width:480px;margin:auto;overflow:hidden;touch-action:none}#c3{position:absolute;inset:0;width:100%;height:100%;display:block}
+#go{position:absolute;z-index:5;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 0;width:min(78%,300px);height:66px;border:3px solid #f7d27a;border-radius:16px;background:linear-gradient(#ff5b3e,#c3130c 52%,#8d0704 54%,#c21a10);color:#fff4cf;font:400 27px/1 var(--tel);letter-spacing:.06em;text-shadow:0 2px 0 #4a0301;box-shadow:0 0 0 3px #4a2203,0 7px 0 3px #2b0f02,0 14px 24px #000c}#go:active{transform:translateY(5px);box-shadow:0 0 0 3px #4a2203,0 2px 0 3px #2b0f02}#go[hidden]{display:none}
+#hint{position:absolute;z-index:5;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom,0px));text-align:center;font:400 21px/1.3 var(--tel);text-shadow:0 0 8px #000,0 2px 3px #000,0 0 14px #000;opacity:0;transition:opacity .2s;pointer-events:none}#hint.on{opacity:1}#hint i{display:block;color:#ffd84a;font-style:normal;font-size:30px;line-height:1;animation:up 1s infinite}@keyframes up{from{transform:translateY(12px);opacity:0}50%{opacity:1}to{transform:translateY(-12px);opacity:0}}
+#telop,#pts{position:absolute;z-index:4;left:0;top:10%;width:100%;height:230px;pointer-events:none;opacity:0}#telop.on{opacity:1;animation:tp .26s cubic-bezier(.3,1.5,.5,1),dr 1.6s .26s linear both}#telop.off{animation:to .16s ease-in both}@keyframes tp{from{transform:scale(4);opacity:0;filter:blur(12px)}}@keyframes dr{to{transform:scale(1.07)}}@keyframes to{from{opacity:1;transform:scale(1.05)}to{opacity:0;transform:scale(1.6)}}
+#pts.on{opacity:1}#pts.hit{animation:ht .3s cubic-bezier(.3,1.6,.5,1)}@keyframes ht{from{transform:scale(1.7)}}
+@media (max-height:640px){#telop,#pts{top:-3%}#go{height:54px;font-size:23px;bottom:14px}}
+</style></head><body><div id="app"><canvas id="c3"></canvas><canvas id="telop"></canvas><canvas id="pts"></canvas><div id="hint"><i>▲</i><span>牌を上にはじけ</span></div><button id="go" hidden>リーチ</button></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import { RoomEnvironment } from './lib/RoomEnvironment.js';
-const $ = id => document.getElementById(id), app = $('app');
+import { EffectComposer } from './lib/pp/postprocessing/EffectComposer.js';
+import { RenderPass } from './lib/pp/postprocessing/RenderPass.js';
+import { ShaderPass } from './lib/pp/postprocessing/ShaderPass.js';
+import { UnrealBloomPass } from './lib/pp/postprocessing/UnrealBloomPass.js';
+const $ = id => document.getElementById(id), app = $('app'), rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
 const isZ = k => k >= 27;
 function parse(s) {
   const out = []; let b = [];
@@ -97,142 +96,233 @@ const S = {
   crash: () => { noise({ d: .8, g: 1, f: 1500, q: .4 }); tone(110, { d: .7, g: .9, to: 30 }); for (let i = 0; i < 7; i++) tone(1500 + Math.random() * 2600, { at: .04 + Math.random() * .4, d: .14, type: 'triangle', g: .12 }); }
 };
 
-/* ===== 牌の絵を、3Dと2Dの両方で使う画像にする ===== */
-const HAND = parse('234m234p34678s55p'), WIN = parse('5s')[0], TW = 300, TH = 408;
-async function faceCanvas(k) {
-  const c = document.createElement('canvas'); c.width = TW; c.height = TH; const g = c.getContext('2d');
-  if (k < 9) { g.textAlign = 'center'; g.font = '800 165px "Shippori Mincho B1","Hiragino Mincho ProN",serif'; g.fillStyle = '#1b1a1a'; g.fillText('一二三四五六七八九'[k], TW / 2, 172); g.fillStyle = CR; g.fillText('萬', TW / 2, 352); return c; }
-  let h = face(k); const vb = (h.match(/viewBox="([^"]+)"/) || [, '0 0 60 80'])[1].split(' ').map(Number);
-  h = h.replace('<svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${TW}" height="${TW * vb[3] / vb[2]}"`);
-  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(h); await im.decode(); const H = TW * vb[3] / vb[2]; g.drawImage(im, 0, (TH - H) / 2, TW, H); return c;
+/* ===== 牌の柄: 絵と、彫りの深さ(法線マップ) ===== */
+const HAND = parse('234m234p34678s55p'), WIN = parse('5s')[0], N = HAND.length;
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };
+async function faceCanvas(k, TW) {
+  const TH = Math.round(TW * 1.4), [c, g] = mk(TW, TH);
+  if (k < 9) { const s = TW / 300; g.textAlign = 'center'; g.font = `800 ${168 * s}px "Shippori Mincho B1","Hiragino Mincho ProN",serif`; g.fillStyle = '#17171a'; g.fillText('一二三四五六七八九'[k], TW / 2, 182 * s); g.fillStyle = '#b3120d'; g.fillText('萬', TW / 2, 362 * s); return c; }
+  let h = face(k); const vb = (h.match(/viewBox="([^"]+)"/) || [, '0 0 60 80'])[1].split(' ').map(Number), iw = TW * .92, H = iw * vb[3] / vb[2];
+  h = h.replace('<svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${iw}" height="${H}"`);
+  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(h); await im.decode(); g.drawImage(im, TW * .04, (TH - H) / 2, iw, H); return c;
 }
-const COL = ['#fffaf0', '#6fb4ff', '#ff8468', '#ffd23f'], GLOW = ['#fff', '#4aa3ff', '#ff4a1c', '#ffd23a'];
-await Promise.race([document.fonts.load('800 60px "Shippori Mincho B1"', '二三四萬').catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
-const faces = {}; for (const k of new Set([...HAND, WIN])) faces[k] = await faceCanvas(k);
+function carve(src, rad, depth) {      // 柄の形をぼかして坂にし、傾きを色にする
+  const w = src.width, h = src.height, d = src.getContext('2d').getImageData(0, 0, w, h).data; let a = new Float32Array(w * h), b = new Float32Array(w * h); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] / 255;
+  for (let p = 0; p < 2; p++) { for (let y = 0; y < h; y++) { let s = 0; for (let x = -rad; x < w; x++) { s += x + rad < w ? a[y * w + x + rad] : 0; if (x - rad - 1 >= 0) s -= a[y * w + x - rad - 1]; if (x >= 0) b[y * w + x] = s / (2 * rad + 1); } } for (let x = 0; x < w; x++) { let s = 0; for (let y = -rad; y < h; y++) { s += y + rad < h ? b[(y + rad) * w + x] : 0; if (y - rad - 1 >= 0) s -= b[(y - rad - 1) * w + x]; if (y >= 0) a[y * w + x] = s / (2 * rad + 1); } } }
+  const [c, g] = mk(w, h), im = g.createImageData(w, h), o = im.data;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, dx = (a[y * w + Math.min(w - 1, x + 1)] - a[y * w + Math.max(0, x - 1)]) * depth, dy = (a[Math.min(h - 1, y + 1) * w + x] - a[Math.max(0, y - 1) * w + x]) * depth, l = 1 / Math.hypot(dx, dy, 1); o[i * 4] = (dx * l * .5 + .5) * 255; o[i * 4 + 1] = (-dy * l * .5 + .5) * 255; o[i * 4 + 2] = (l * .5 + .5) * 255; o[i * 4 + 3] = 255; }
+  g.putImageData(im, 0, 0); return c;
+}
+await Promise.race([Promise.all([document.fonts.load('800 60px "Shippori Mincho B1"', '二三四萬'), document.fonts.load('400 60px "Dela Gothic One"', 'リーチ激アツモ点もう1回0123456789牌を上にはじけ')]).catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
 
-/* ===== 場面の状態。3Dと2Dは、同じこの数字を絵にするだけ ===== */
-const N = HAND.length, st = {};
-function reset() { Object.assign(st, { tiles: HAND.map(() => ({ heat: 0, spin: 0, hop: 0, fall: 0 })), big: { on: false, y: 1, th: 0, roll: 0 }, zoom: 0, win: 0, rays: 0, calm: 0, hot: 0, jolt: 0 }); $('telop').className = ''; $('pts').textContent = ''; $('hint').className = ''; parts.length = rings.length = 0; }
-let mode = 'c', run = 0, W = 390, H = 844, DPR = 1;
-const has3 = () => mode !== 'b', hasP = () => mode !== 'a';
+/* ===== 状態 ===== */
+const st = {}, GLOW = [[1, .9, .7], [.25, .75, 3], [3, .5, .12], [3, 1.7, .35]];
+function reset() { Object.assign(st, { tiles: HAND.map(() => ({ heat: 0, spin: 0, hop: 0, fall: 0 })), big: { on: false, y: 1, th: 0, roll: 0, gold: 0 }, win: 0, rays: 0, hot: 0, trauma: 0, red: 0, hush: 0, ring: 9, crack: 0, beam: 0, flash: 0, rip: 1, led: 0, ts: 1, shot: 'table' }); $('telop').className = $('pts').className = $('hint').className = ''; if (sp) for (const p of sp.p) p.l = 0; if (sm) for (const p of sm.p) p.l = 0; if (coins) for (const c of coins.p) c.on = 0; }
+let run = 0, W = 390, H = 844, DPR = 1, quality = 2;
+let R3, scene, cam, comp, bloom, fin, hand3 = [], big3, floor, led, crack, beam, bulbs, spill, key, handL, bigL, sp, sm, coins, table;
+const TD = .78, TT = 1.36, BS = 7.2;
 
-/* ===== A: 3D ===== */
-let R3, scene, cam, hand3 = [], big3, dust, key;
-const TD = .74, TT = 1.36;
-function shapeGeo() {
-  const w = .5, h = TT / 2, r = .13, b = .05, s = new THREE.Shape(), x = w - b, y = h - b, q = r;
+/* 牌の形。big は角をなめらかに */
+function shapes(big) {
+  const h = TT / 2, b = .06, x = .5 - b, y = h - b, q = .11, s = new THREE.Shape();
   s.moveTo(-x + q, -y); s.lineTo(x - q, -y); s.quadraticCurveTo(x, -y, x, -y + q); s.lineTo(x, y - q); s.quadraticCurveTo(x, y, x - q, y); s.lineTo(-x + q, y); s.quadraticCurveTo(-x, y, -x, y - q); s.lineTo(-x, -y + q); s.quadraticCurveTo(-x, -y, -x + q, -y);
-  const g = new THREE.ExtrudeGeometry(s, { depth: TD - 2 * b, steps: 24, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 4, curveSegments: 6 });
-  g.translate(0, TT / 2, -TD + b);      // 下のふちが y=0、表の面が z=0
-  const p = g.attributes.position, c = new Float32Array(p.count * 3), A1 = new THREE.Color('#fbf3df'), A2 = new THREE.Color('#e8890f');
-  for (let i = 0; i < p.count; i++) (p.getZ(i) < -TD * .6 ? A2 : A1).toArray(c, i * 3);
-  g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g;
+  const cs = big ? 14 : 5, bs = big ? 8 : 4, cut = TD * .4, ex = (from, len, bev) => { const g = new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: bev, bevelSize: b, bevelThickness: b, bevelSegments: bs, curveSegments: cs }); g.translate(0, h, from); return g; };
+  /* 表(象牙)と裏(琥珀)を別の材質に。継ぎ目は細い溝 */
+  const front = ex(-TD + b, TD - 2 * b, true), back = ex(-TD + b, TD - 2 * b, true);
+  const cutG = (g, keep) => { const p = g.attributes.position, nr = g.attributes.normal, P = [], Q = [], v = (i, z) => { P.push(p.getX(i), p.getY(i), z); Q.push(nr.getX(i), nr.getY(i), nr.getZ(i)); }; for (let i = 0; i < p.count; i += 3) { const z = [0, 1, 2].map(j => p.getZ(i + j)), lo = Math.min(...z), hi = Math.max(...z); if (keep > 0 ? hi <= -TD + cut : lo >= -TD + cut) continue; for (let j = 0; j < 3; j++) v(i + j, keep > 0 ? Math.max(z[j], -TD + cut) : Math.min(z[j], -TD + cut - .012)); } const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new THREE.Float32BufferAttribute(Q, 3)); return o; };
+  const fg = new THREE.ShapeGeometry(s, cs), fp = fg.attributes.position, uv = fg.attributes.uv; for (let i = 0; i < fp.count; i++) uv.setXY(i, fp.getX(i) / (2 * x) + .5, fp.getY(i) / (2 * y) + .5); fg.translate(0, h, .0015);
+  return { front: cutG(front, 1), back: cutG(back, -1), face: fg };
 }
-function make3() {
-  R3 = new THREE.WebGLRenderer({ canvas: $('c3'), antialias: true, powerPreference: 'high-performance' }); R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.toneMapping = THREE.ACESFilmicToneMapping; R3.toneMappingExposure = 1.05;
-  scene = new THREE.Scene(); scene.background = new THREE.Color('#0b0406'); scene.fog = new THREE.Fog('#0b0406', 52, 84); cam = new THREE.PerspectiveCamera(33, 1, 1, 140);
-  const pm = new THREE.PMREMGenerator(R3); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .42;
-  /* 卓: 毛羽立ったフェルト */
-  const fc = document.createElement('canvas'); fc.width = fc.height = 256; const g = fc.getContext('2d'), im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = 205 + Math.random() * 50; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0);
-  const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(9, 14);
-  const table = new THREE.Mesh(new THREE.PlaneGeometry(40, 60), new THREE.MeshStandardMaterial({ color: '#0d6a4c', roughness: 1, map: ft, bumpMap: ft, bumpScale: 1.2 })); table.rotation.x = -Math.PI / 2; table.receiveShadow = true; scene.add(table); st.table = table;
-  key = new THREE.SpotLight('#ffe9c4', 5200, 90, .46, 1, 2); key.position.set(-9, 33, 13); key.target.position.set(0, 0, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .03; key.shadow.radius = 5; key.shadow.camera.near = 10; key.shadow.camera.far = 60; scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight('#ff5a3c', .9); rim.position.set(10, 8, -16); scene.add(rim);
-  const geo = shapeGeo(), fg = new THREE.PlaneGeometry(.86, 1.18);
-  const tex = k => { const t = new THREE.CanvasTexture(faces[k]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; return t; }, T = {}; for (const k in faces) T[k] = tex(k);
-  const tile = k => { const o = new THREE.Group(), m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .34, clearcoat: .7, clearcoatRoughness: .16, emissive: '#000' })); m.castShadow = m.receiveShadow = true; o.add(m); o.body = m; if (k !== undefined) { const f = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ map: T[k], transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 })); f.position.set(0, TT / 2, .004); o.add(f); } return o; };
-  hand3 = HAND.map((k, i) => { const o = tile(k); o.position.set((i - (N - 1) / 2) * 1.03, 0, 9.2); scene.add(o); return o; });
-  for (let i = 0; i < 13; i++) { const o = tile(); o.position.set((i - 6) * 1.03, 0, -13); o.rotation.y = Math.PI; scene.add(o); }
-  big3 = tile(WIN); big3.scale.setScalar(7.2); scene.add(big3);
-  dust = new THREE.Mesh(new THREE.RingGeometry(.82, 1, 64), new THREE.MeshBasicMaterial({ color: '#fff2cf', transparent: true, opacity: 0, depthWrite: false })); dust.rotation.x = -Math.PI / 2; dust.position.y = .05; scene.add(dust);
+/* 牌の材質: 縁の光と、彫りの中の光を足す */
+const LOOK = [
+  { c: '#f4ead2', m: 0, r: .3, ink: [0, 0, 0], mono: 0, glow: 0, rim: .05 },
+  { c: '#0a3fd0', m: .82, r: .24, ink: [.75, .9, 1], mono: 1, glow: 1.0, rim: .9 },
+  { c: '#c40a06', m: .82, r: .24, ink: [1, .82, .5], mono: 1, glow: 1.0, rim: 1.0 },
+  { c: '#ffad2b', m: 1, r: .2, ink: [.2, .03, 0], mono: 1, glow: 0, rim: .35 }];
+function skin(mat, U, isFace) {
+  mat.onBeforeCompile = s => { Object.assign(s.uniforms, U);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uInk,uGlow;uniform float uMono,uInkGlow,uRim;float inkA=0.;')
+      .replace('#include <map_fragment>', isFace ? 'vec4 ik=texture2D(map,vMapUv);inkA=ik.a;diffuseColor.rgb=mix(diffuseColor.rgb,mix(pow(ik.rgb,vec3(1.5)),uInk,uMono),ik.a);' : '')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor*=1.-inkA*.9;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance*=1.-inkA;totalEmissiveRadiance+=uGlow*(inkA*uInkGlow+uRim*pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.6));'); };
+  mat.customProgramCacheKey = () => isFace ? 'f' : 'b'; return mat;
 }
-const v3 = new THREE.Vector3(), cA = new THREE.Color(), pj = (x, y, z) => { v3.set(x, y, z).project(cam); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H]; };
-const minY = f => { let m = 1e9; for (const [y, z] of [[0, 0], [TT, 0], [0, -TD], [TT, -TD]]) m = Math.min(m, y * Math.cos(f) - z * Math.sin(f)); return m; };
-function draw3(t) {
-  const asp = W / H, fit = 7.25 / (Math.tan(33 * Math.PI / 360) * asp), z = st.zoom, el = .88 - z * .24 + st.win * .3, d = fit + 9 * Math.cos(el);
-  cam.position.set(Math.sin(t * .35) * .5, Math.sin(el) * d, Math.cos(el) * d); cam.lookAt(0, .6, .4 + (1 - z) * .4); cam.updateMatrixWorld();
-  const j = st.jolt; if (j > .01) { cam.position.x += Math.sin(t * 71) * j; cam.position.y += Math.cos(t * 83) * j; }
-  st.tiles.forEach((s, i) => { const o = hand3[i], f = -Math.PI / 2 * s.fall, m = o.body.material; o.rotation.set(-.06 + f, s.spin * Math.PI * 2, 0); o.position.y = s.hop - minY(f); o.position.z = 9.2 + s.fall * .3; m.color.set(COL[s.heat]); m.emissive.set(s.heat ? GLOW[s.heat] : '#000'); m.emissiveIntensity = s.heat ? .16 + .1 * Math.sin(t * 9 + i * .4) : 0; });
-  const b = st.big, f = Math.PI / 2 - b.th; big3.visible = b.on; big3.rotation.set(f, 0, b.roll); big3.position.set(0, (-minY(f)) * 7.2 + (b.y > 0 ? b.y * 24 : 0), -4.4 + (b.th > Math.PI / 2 ? (b.th - Math.PI / 2) * 6.1 : 0));
-  dust.position.z = -.2; const D = st.dust || 0; dust.visible = D > 0 && D < 1; dust.scale.setScalar(5 + D * 11); dust.material.opacity = (1 - D) * .5;
-  key.color.set(st.hot > 1 ? '#ff9a6a' : '#ffe9c4').lerp(cA.set('#ffd86a'), st.win); key.intensity = 5200 * (1 - (st.hush || 0) * .75); st.table.material.color.set('#0d6a4c').lerp(cA.set('#7d0f0c'), Math.min(1, st.red || 0));
-  R3.render(scene, cam);
-  const h0 = pj(-6.7, .7, 9.2), h1 = pj(6.7, .7, 9.2), c = pj(0, 3, .4), l = pj(-3.6, 3, .4), r = pj(3.6, 3, .4); an.hx0 = h0[0]; an.hx1 = h1[0]; an.hy = h0[1]; an.x = c[0]; an.y = c[1]; an.w = r[0] - l[0];
+function envMap() {      // 暗い部屋に照明を並べた映り込み。牌のつやはここで決まる
+  const s = new THREE.Scene(); s.background = new THREE.Color('#0a0506'); const box = (w, h, x, y, z, c, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  box(9, 2.2, 0, 9, 3, '#fff1d8', 9); box(9, 1.2, 0, 8, -5, '#ffd9a0', 7); box(1.4, 9, -9, 3, 2, '#ffb469', 6); box(1.4, 9, 9, 3, 1, '#ff6a4a', 5); box(10, 1, 0, 2, 9.5, '#ffe3b8', 3); for (let i = -4; i <= 4; i++) box(.5, .5, i * 1.8, 5, -8, '#ffcf6a', 22); box(30, 30, 0, -9, 0, '#0a3022', .5);
+  const pm = new THREE.PMREMGenerator(R3), t = pm.fromScene(s, .012).texture; pm.dispose(); return t;
 }
-const an = { hx0: 0, hx1: 0, hy: 0, x: 0, y: 0, w: 0 };
-/* ===== B: 平らな絵 ===== */
-let g2, gf; const spr = {};
-function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
-function flat(g, k, w, h, col, back) { const r = w * .12; g.fillStyle = '#d98b1d'; rr(g, -w / 2, -h / 2 + h * .075, w, h, r); g.fill(); g.fillStyle = back ? '#eb9d26' : col; rr(g, -w / 2, -h / 2, w, h, r); g.fill(); if (back) { g.strokeStyle = '#fff6'; g.lineWidth = w * .012; rr(g, -w * .4, -h * .42, w * .8, h * .84, r * .7); g.stroke(); } else g.drawImage(faces[k], -w * .43, -h * .43, w * .86, h * .86); }
-function draw2(t) {
-  const g = g2; g.setTransform(DPR, 0, 0, DPR, 0, 0); const red = Math.min(1, st.red || 0), bg = g.createRadialGradient(W / 2, H * .45, 10, W / 2, H * .45, H * .75); bg.addColorStop(0, red > .5 ? '#a3160d' : '#14604e'); bg.addColorStop(1, red > .5 ? '#2c0405' : '#061f1a'); g.fillStyle = bg; g.fillRect(0, 0, W, H); if (st.hush) { g.fillStyle = `rgba(0,0,0,${st.hush * .7})`; g.fillRect(0, 0, W, H); }
-  const w = (W - 12) / N, h = w * 1.42, y = H * .8; an.hx0 = 6; an.hx1 = W - 6; an.hy = y;
-  st.tiles.forEach((s, i) => { g.save(); g.translate(6 + w * (i + .5), y - s.hop * 30); g.scale(Math.cos(s.spin * Math.PI * 2) || .01, 1); flat(g, HAND[i], w * .97, h, COL[s.heat], Math.cos(s.spin * Math.PI * 2) < 0); g.restore(); });
-  const b = st.big, bw = W * .42, bh = bw * 1.36; an.x = W / 2; an.y = H * .47; an.w = bw;
-  if (b.on) { const c = Math.cos(b.th); g.save(); g.translate(W / 2, H * .47 - (b.y > 0 ? b.y * H * .8 : 0)); g.rotate(b.roll); g.scale(1 + (b.y > 0 ? b.y : 0), Math.max(.02, Math.abs(c))); g.shadowColor = '#000a'; g.shadowBlur = 26; g.shadowOffsetY = 14; flat(g, WIN, bw, bh, st.win ? '#fff3b0' : COL[0], c > 0); g.restore(); }
+const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const addMat = o => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, ...o });
+/* 卓の刺繍 */
+function embroidery() {
+  const S2 = 1024, HH = 1536, [c, g] = mk(S2, HH); g.fillStyle = '#000'; g.fillRect(0, 0, S2, HH); g.strokeStyle = g.fillStyle = '#fff'; const X = S2 / 2, Y = HH * .5;
+  g.lineWidth = 7; g.strokeRect(44, 44, S2 - 88, HH - 88); g.lineWidth = 3; g.strokeRect(66, 66, S2 - 132, HH - 132);
+  for (const [x, y, a] of [[44, 44, 0], [S2 - 44, 44, 1], [S2 - 44, HH - 44, 2], [44, HH - 44, 3]]) { g.save(); g.translate(x, y); g.rotate(a * Math.PI / 2); g.lineWidth = 7; g.beginPath(); g.moveTo(36, 170); g.lineTo(36, 36); g.lineTo(170, 36); g.lineTo(170, 120); g.lineTo(86, 120); g.lineTo(86, 86); g.lineTo(130, 86); g.moveTo(120, 170); g.lineTo(36, 170); g.stroke(); g.restore(); }
+  for (const [r, w] of [[330, 8], [312, 3], [214, 3], [200, 7]]) { g.lineWidth = w; g.beginPath(); g.arc(X, Y, r, 0, 7); g.stroke(); }
+  for (let i = 0; i < 24; i++) { g.save(); g.translate(X, Y); g.rotate(i * Math.PI / 12); g.lineWidth = 5; g.beginPath(); g.moveTo(-24, -226); g.lineTo(-24, -296); g.lineTo(24, -296); g.lineTo(24, -246); g.lineTo(-6, -246); g.lineTo(-6, -272); g.stroke(); g.restore(); }
+  g.font = '400 128px "Dela Gothic One",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('バカ', X, Y - 62); g.fillText('ジャン', X, Y + 74, 350); return c;
 }
-/* 粒と光 */
-const parts = [], rings = [];
-for (const c of [...GLOW, '#fff3b0']) { const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'), q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, '#fff'); q.addColorStop(.22, c); q.addColorStop(1, c + (c.length === 4 ? '0' : '00')); g.fillStyle = q; g.fillRect(0, 0, 64, 64); spr[c] = s; }
-function burst(x, y, n, c, sp, o = {}) { if (!hasP()) return; for (let i = 0; i < n && parts.length < 620; i++) { const a = o.up ? -Math.PI / 2 + (Math.random() - .5) * 1.5 : Math.random() * 6.283, v = sp * (.25 + Math.random() * .95); parts.push({ x: x + (Math.random() - .5) * (o.w || 0), y: y + (Math.random() - .5) * (o.h || 0), vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: 1 / ((o.life || .8) * (.5 + Math.random())), s: (o.s || 7) * (.5 + Math.random()), c, g: o.g === undefined ? 900 : o.g, k: o.k || 0 }); } }
-const ring = (x, y, c, r, w = 14) => hasP() && rings.push({ x, y, c, r, w, l: 1 });
-function drawF(t, dt) {
-  const g = gf; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H); if (!hasP()) return; g.globalCompositeOperation = 'lighter';
-  if (st.rays > .01) { g.save(); g.translate(an.x, an.y); g.rotate(t * .35); for (let i = 0; i < 14; i++) { g.rotate(6.2832 / 14); const q = g.createLinearGradient(0, 0, 0, -H * .8); q.addColorStop(0, 'rgba(255,200,60,0)'); q.addColorStop(.2, `rgba(255,200,60,${.08 * st.rays})`); q.addColorStop(.36, `rgba(255,200,60,${.5 * st.rays})`); q.addColorStop(1, 'rgba(255,90,0,0)'); g.fillStyle = q; g.beginPath(); g.moveTo(0, 0); g.lineTo(-H * .09, -H * .8); g.lineTo(H * .09, -H * .8); g.fill(); } g.restore(); }
-  const glow = (x, y, r, c, a) => { g.globalAlpha = a; g.drawImage(spr[c], x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; };
-  if (st.hot) { const c = GLOW[st.hot]; for (let i = 0; i < N; i++) if (st.tiles[i].heat) glow(an.hx0 + (an.hx1 - an.hx0) * (i + .5) / N, an.hy, 34, c, .3 + .12 * Math.sin(t * 10 + i)); if (st.hot > 1) for (let i = 0; i < 3; i++) burst(an.hx0 + Math.random() * (an.hx1 - an.hx0), an.hy, 1, c, 150, { up: 1, g: -190, life: 1.3, s: 6 }); }
-  if (st.big.on && st.big.y <= 0 && !st.win) glow(an.x, an.y, an.w * 1.35, GLOW[Math.max(1, st.hot)], .38 + .16 * Math.sin(t * 8));
-  if (st.win) { glow(an.x, an.y, an.w * 1.9, '#fff3b0', .4 * (1 - st.calm)); if (Math.random() < .7) burst(Math.random() * W, -8, 1, GLOW[3], 40, { g: 210, life: 3, s: 9, k: 1 }); }
-  for (let i = rings.length; i--;) { const r = rings[i]; r.l -= dt * 1.9; if (r.l <= 0) { rings.splice(i, 1); continue; } g.globalAlpha = r.l; g.strokeStyle = r.c; g.lineWidth = r.w * r.l; g.beginPath(); g.ellipse(r.x, r.y, r.r * (1 - r.l * r.l), r.r * (1 - r.l * r.l) * (has3() ? .72 : 1), 0, 0, 6.2832); g.stroke(); }
-  for (let i = parts.length; i--;) { const p = parts[i]; p.l -= dt * p.d; if (p.l <= 0) { parts[i] = parts[parts.length - 1]; parts.pop(); continue; } p.vy += p.g * dt; p.vx *= 1 - dt * 1.3; p.vy *= 1 - dt * .9; p.x += p.vx * dt; p.y += p.vy * dt; g.globalAlpha = Math.min(1, p.l * 1.8) * (p.k ? .5 + .5 * Math.abs(Math.sin(t * 9 + p.s * 9)) : 1); const v = Math.hypot(p.vx, p.vy), len = p.k ? 1 : 1 + v / 150; g.save(); g.translate(p.x, p.y); g.rotate(Math.atan2(p.vy, p.vx)); g.drawImage(spr[p.c], -p.s * len, -p.s, p.s * 2 * len, p.s * 2); g.restore(); }
-  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+function cracks() {
+  const [c, g] = mk(1024, 1024); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.lineCap = 'round'; const go = (x, y, a, l, w) => { if (w < .7 || l < 12) return; for (let i = 0; i < 5; i++) { const nx = x + Math.cos(a) * l / 5, ny = y + Math.sin(a) * l / 5; g.strokeStyle = '#fff'; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke(); x = nx; y = ny; a += rnd(.7, -.7); w *= .88; if (Math.random() < .3) go(x, y, a + (Math.random() < .5 ? 1 : -1) * rnd(1.1, .5), l * .5, w * .6); } go(x, y, a, l * .7, w); };
+  for (let i = 0; i < 13; i++) { const a = i / 13 * 6.283 + rnd(.2, -.2); go(512 + Math.cos(a) * 120, 512 + Math.sin(a) * 150, a, rnd(230, 130), rnd(13, 7)); } return c;
+}
+/* 火花: 進む向きに伸びる光の筋。卓ではねる */
+function sparks(n) {
+  const g = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1, 1)), at = (k, s) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n * s), s); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); return a; }, P = at('iP', 3), V = at('iV', 3), C = at('iC', 4);
+  const m = new THREE.Mesh(g, addMat({ vertexShader: 'attribute vec3 iP,iV;attribute vec4 iC;varying vec2 u;varying vec3 c;void main(){u=position.xy*2.;c=iC.rgb;vec4 p=viewMatrix*vec4(iP,1.);vec3 v=(viewMatrix*vec4(iV,0.)).xyz;float s=length(v.xy);vec2 d=s>.001?v.xy/s:vec2(1,0);p.xy+=d*position.x*(iC.a+s*.055)+vec2(-d.y,d.x)*position.y*iC.a;gl_Position=projectionMatrix*p;}', fragmentShader: 'varying vec2 u;varying vec3 c;void main(){float a=exp(-u.y*u.y*7.)*(1.-u.x*u.x);gl_FragColor=vec4(c*max(a,0.),1.);}' })); m.frustumCulled = false; scene.add(m);
+  const p = Array.from({ length: n }, () => ({ l: 0 })); let w = 0;
+  return { p, add(o) { Object.assign(p[w], { l: 1, d: 1.2, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, s: .16, c: GLOW[2], g: 26 }, o); w = (w + 1) % n; }, step(dt) { let k = 0; for (const q of p) { if (q.l <= 0) continue; q.l -= dt * q.d; if (q.l <= 0) continue; q.vy -= q.g * dt; const f = 1 - dt * .7; q.vx *= f; q.vz *= f; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; if (q.y < .06 && q.vy < 0) { q.y = .06; q.vy *= -.38; q.vx *= .6; q.vz *= .6; } P.setXYZ(k, q.x, q.y, q.z); V.setXYZ(k, q.vx, q.vy, q.vz); const e = Math.min(1, q.l * 1.6) ** 2 * 1.7; C.setXYZW(k, q.c[0] * e, q.c[1] * e, q.c[2] * e, q.s * (.4 + .6 * q.l)); k++; } g.instanceCount = k; P.needsUpdate = V.needsUpdate = C.needsUpdate = true; } };
+}
+/* 土けむり */
+function smoke(n) {
+  const [c, q] = mk(128, 128); for (let i = 0; i < 46; i++) { const a = rnd(6.28), r = rnd(34), x = 64 + Math.cos(a) * r, y = 64 + Math.sin(a) * r, s = rnd(28, 10), gr = q.createRadialGradient(x, y, 0, x, y, s); gr.addColorStop(0, 'rgba(255,255,255,.13)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = gr; q.fillRect(0, 0, 128, 128); } const map = tex(c), p = [];
+  for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, opacity: 0 })); s.visible = false; scene.add(s); p.push({ s, l: 0 }); } let w = 0;
+  return { p, add(o) { const k = p[w]; w = (w + 1) % n; Object.assign(k, { l: 1, d: 1.1, g: 3, v: [0, 0, 0], a: .5, z: 3 }, o); k.s.position.set(...o.at); k.s.material.rotation = rnd(6.28); k.s.material.color.set(o.c || '#c98a6a'); }, step(dt) { for (const k of p) { if (k.l <= 0) { k.s.visible = false; continue; } k.l -= dt * k.d; k.s.visible = k.l > 0; const f = 1 - dt * 2.6; for (let i = 0; i < 3; i++) k.v[i] *= f; k.s.position.x += k.v[0] * dt; k.s.position.y += k.v[1] * dt; k.s.position.z += k.v[2] * dt; k.z += k.g * dt; k.s.scale.setScalar(k.z); k.s.material.opacity = Math.max(0, k.l) ** 1.6 * k.a; k.s.material.rotation += dt * .3; } } };
+}
+/* 小判の雨 */
+function coinRain(n) {
+  const [c, g] = mk(256, 256); g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256); g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = 14; g.beginPath(); g.arc(128, 128, 108, 0, 7); g.stroke(); g.font = '400 118px "Dela Gothic One",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('両', 128, 132); const bump = tex(c);
+  const mat = o => new THREE.MeshStandardMaterial({ color: '#ffb638', metalness: 1, roughness: .24, ...o }), top = mat({ bumpMap: bump, bumpScale: 5 }), m = new THREE.InstancedMesh(new THREE.CylinderGeometry(.62, .62, .12, 28), [mat(), top, top], n); m.castShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m);
+  const p = Array.from({ length: n }, () => ({ on: 0 })), o = new THREE.Object3D(); let w = 0;
+  return { p, m, add(q) { Object.assign(p[w], { on: 1, x: 0, y: 20, z: 0, vx: 0, vy: 0, vz: 0, a: rnd(6), b: rnd(6), va: rnd(14, -14), vb: rnd(9, -9), h: .07 + rnd(.05), n: 0 }, q); w = (w + 1) % n; }, step(dt) {
+    let k = 0; for (const q of p) { if (!q.on) continue; if (q.on === 1) { q.vy -= 34 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; q.a += q.va * dt; q.b += q.vb * dt;
+        if (Math.abs(q.x) < 4 && Math.abs(q.z - .7) < 5.6 && q.y < 5.9 && q.y > 4 && q.vy < 0) { q.y = 5.9; q.vy *= -.4; q.vx += (q.x < 0 ? -1 : 1) * rnd(9, 4); if (!q.n++ && Math.random() < .3) S.tap(); }
+        if (q.y < .5 && q.vy < 0) { if (q.vy > -5) { q.on = 2; q.y = q.h; q.a = 0; } else { q.y = .5; q.vy *= -.36; q.vx *= .6; q.vz *= .5; q.va *= .5; q.vb *= .5; if (!q.n++ && Math.random() < .16) S.pin(12 + Math.floor(rnd(9))); } } }
+      o.position.set(q.x, q.y, q.z); o.rotation.set(q.a, q.b, 0); o.updateMatrix(); m.setMatrixAt(k++, o.matrix); } m.count = k; m.instanceMatrix.needsUpdate = true; } };
+}
+const FIN = { uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uC: { value: new THREE.Vector2(.5, .5) }, uR: { value: 1 }, uA: { value: 1 }, uCA: { value: 0 }, uX: { value: 1 }, uV: { value: 1 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `varying vec2 u;uniform sampler2D tDiffuse;uniform float uT,uR,uA,uCA,uX,uV;uniform vec2 uC;
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){vec2 d=(u-uC)*vec2(uA,1.);float r=length(d),w=(r-uR*1.3)*9.;vec2 q=u-normalize(d+1e-5)*w*exp(-w*w)*.055*(1.-uR);vec2 e=(q-.5)*uCA;
+vec3 c=vec3(texture2D(tDiffuse,q+e).r,texture2D(tDiffuse,q).g,texture2D(tDiffuse,q-e).b);
+vec2 v=(u-.5)*vec2(1.05,1.);c*=mix(1.,smoothstep(.72,.22,length(v)),uV*.75);c=aces(c*uX);c=mix(c*12.92,1.055*pow(max(c,1e-4),vec3(1./2.4))-.055,step(.0031308,c));
+c+=(fract(sin(dot(gl_FragCoord.xy+uT*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.022;gl_FragColor=vec4(c,1.);}` };
+
+async function build() {
+  R3 = new THREE.WebGLRenderer({ canvas: $('c3'), antialias: false, powerPreference: 'high-performance' }); R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.toneMapping = THREE.NoToneMapping;
+  scene = new THREE.Scene(); scene.background = new THREE.Color('#040203'); cam = new THREE.PerspectiveCamera(44, 1, 1, 160); scene.environment = envMap();
+  /* 卓 */
+  const [fc, fg] = mk(512, 512), im = fg.createImageData(512, 512); for (let i = 0; i < im.data.length; i += 4) { const v = 168 + rnd(87); im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } fg.putImageData(im, 0, 0); const ft = tex(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(4, 12);
+  const plane = (w, h, m, y, z = 0) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.rotation.x = -Math.PI / 2; o.position.set(0, y, z); scene.add(o); return o; };
+  table = plane(23, 70, new THREE.MeshStandardMaterial({ color: '#0a5a3f', roughness: .95, map: ft, bumpMap: ft, bumpScale: 1.6, envMapIntensity: .35 }), 0, 16); table.receiveShadow = true;
+  const em = tex(embroidery()); const sew = plane(22, 33, new THREE.MeshStandardMaterial({ color: '#d8983a', metalness: .9, roughness: .42, alphaMap: em, transparent: true, bumpMap: em, bumpScale: 2, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false }), .012); sew.receiveShadow = true; sew.renderOrder = 1;
+  led = plane(22, 33, addMat({ uniforms: { m: { value: em }, c: { value: new THREE.Vector3() }, t: { value: 0 } }, vertexShader: 'varying vec2 u;varying vec2 p;void main(){u=uv;p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u,p;uniform sampler2D m;uniform vec3 c;uniform float t;void main(){float w=pow(.5+.5*sin(length(p)*.75-t*7.),4.);gl_FragColor=vec4(c*texture2D(m,u).r*(.22+w),1.);}' }), .02); led.renderOrder = 2;
+  /* 縁: 黒うるし+金の線+電球 */
+  const lac = new THREE.MeshPhysicalMaterial({ color: '#1a0403', roughness: .28, clearcoat: 1, clearcoatRoughness: .08 }), gold = new THREE.MeshStandardMaterial({ color: '#e0a042', metalness: 1, roughness: .28 }), bx = (w, h, d, x, y, z, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; scene.add(o); };
+  for (const s of [-1, 1]) { bx(3, 2, 72, s * 13, .4, 15, lac); bx(.16, .16, 70, s * 11.55, 1.42, 16, gold); } bx(29, 2, 3, 0, .4, -20.5, lac); bx(23.2, .16, .16, 0, 1.42, -19.05, gold);
+  const bp = []; for (let i = -9; i <= 9; i++) bp.push([i * 1.36, 1.62, -20.4]); for (let i = 1; i < 26; i++) bp.push([-12.9, 1.62, -20.4 + i * 1.36], [12.9, 1.62, -20.4 + i * 1.36]);
+  bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(.34, 14, 10), new THREE.MeshBasicMaterial(), bp.length); { const o = new THREE.Object3D(); bp.forEach((p, i) => { o.position.set(...p); o.updateMatrix(); bulbs.setMatrixAt(i, o.matrix); bulbs.setColorAt(i, new THREE.Color(1, 1, 1)); }); } bulbs.frustumCulled = false; bulbs.ord = bp.map(p => p[2] < -20 ? Math.abs(p[0]) : 13 + (p[2] + 20) ); scene.add(bulbs);
+  /* 奥のぼけた灯り */
+  const [bc, bg2] = mk(128, 128); bg2.fillStyle = 'rgba(255,255,255,.6)'; bg2.beginPath(); bg2.arc(64, 64, 58, 0, 7); bg2.fill(); bg2.lineWidth = 4; bg2.strokeStyle = '#fff'; bg2.stroke(); const bt = tex(bc);
+  for (let i = 0; i < 34; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: bt, color: new THREE.Color(['#ff8a2a', '#ff3a1c', '#ffd070', '#ff5a7a'][i % 4]).multiplyScalar(rnd(.5, .15)), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); s.position.set(rnd(26, -26), rnd(6, -14), rnd(-28, -46)); s.scale.setScalar(rnd(4.5, 1.5)); scene.add(s); }
+  /* 照明 */
+  key = new THREE.SpotLight('#ffe6bd', 2300, 90, .5, .9, 2); key.position.set(-8, 30, 9); key.target.position.set(0, 0, .5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .04; key.shadow.radius = 6; key.shadow.camera.near = 10; key.shadow.camera.far = 60; scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight('#ff7a48', 1.3); rim.position.set(7, 7, -16); scene.add(rim); handL = new THREE.PointLight('#fff', 0, 22, 1.6); handL.position.set(0, 3.4, 12); scene.add(handL); bigL = new THREE.PointLight('#fff', 0, 30, 1.6); bigL.position.set(5, 7, 9); scene.add(bigL);
+  /* 牌 */
+  const G0 = shapes(false), G1 = shapes(true), T = {}; for (const k of new Set([...HAND])) { const c = await faceCanvas(k, 256); T[k] = [tex(c, true), tex(carve(c, 3, 3.2))]; } { const c = await faceCanvas(WIN, 640); T.big = [tex(c, true), tex(carve(c, 6, 9))]; }
+  const amber = new THREE.MeshPhysicalMaterial({ color: '#e07a0c', roughness: .2, clearcoat: 1, clearcoatRoughness: .08, emissive: '#5a1c00', emissiveIntensity: .5 });
+  const tile = (G, tx) => { const o = new THREE.Group(), U = { uInk: { value: new THREE.Vector3() }, uGlow: { value: new THREE.Vector3() }, uMono: { value: 0 }, uInkGlow: { value: 0 }, uRim: { value: .05 } }, base = { roughness: .3, clearcoat: 1, clearcoatRoughness: .1 }, m = skin(new THREE.MeshPhysicalMaterial(base), U, false), a = new THREE.Mesh(G.front, m), b = new THREE.Mesh(G.back, amber); for (const q of [a, b]) q.castShadow = q.receiveShadow = true; o.add(a, b); o.mats = [m]; o.U = U; if (tx) { const f = skin(new THREE.MeshPhysicalMaterial({ ...base, map: tx[0], normalMap: tx[1], clearcoatRoughness: .14, polygonOffset: true, polygonOffsetFactor: -1 }), U, true), fm = new THREE.Mesh(G.face, f); fm.receiveShadow = true; o.add(fm); o.mats.push(f); } o.look = n => { if (o.n === n) return; o.n = n; const L = LOOK[n]; for (const q of o.mats) { q.color.set(L.c); q.metalness = L.m; q.roughness = L.r; q.emissive.set(n === 3 ? '#a85a08' : '#000'); } U.uInk.value.set(...L.ink); U.uGlow.value.set(...GLOW[n]); U.uMono.value = L.mono; U.uInkGlow.value = L.glow; U.uRim.value = L.rim; }; o.look(0); scene.add(o); return o; };
+  hand3 = HAND.map((k, i) => { const o = tile(G0, T[k]); o.position.set((i - (N - 1) / 2) * 1.03, 0, 9.2); return o; });
+  for (let i = 0; i < 13; i++) { const o = tile(G0); o.position.set((i - 6) * 1.03, 0, -14); o.rotation.y = Math.PI; }
+  big3 = tile(G1, T.big); big3.scale.setScalar(BS); big3.look(0);
+  /* 手牌の前の光だまり、ひび、落ちる場所の光の柱、卓の上の光線と輪 */
+  const quadV = 'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+  spill = plane(20, 9, addMat({ uniforms: { c: { value: new THREE.Vector3() } }, vertexShader: quadV, fragmentShader: 'varying vec2 p;uniform vec3 c;void main(){float x=smoothstep(8.6,5.6,abs(p.x));gl_FragColor=vec4(c*x*exp(-abs(p.y)*.95),1.);}' }), .03, 9.5); spill.renderOrder = 3;
+  crack = plane(24, 24, addMat({ uniforms: { m: { value: tex(cracks()) }, c: { value: new THREE.Vector3() }, r: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform sampler2D m;uniform vec3 c;uniform float r;void main(){float d=length(u-.5)*2.;gl_FragColor=vec4(c*texture2D(m,u).r*smoothstep(r,r-.15,d)*(1.3-d),1.);}' }), .028, .6); crack.renderOrder = 4;
+  floor = plane(70, 70, addMat({ uniforms: { t: { value: 0 }, a: { value: 0 }, R: { value: 99 }, k: { value: 0 }, c: { value: new THREE.Vector3(...GLOW[3]) }, c2: { value: new THREE.Vector3(...GLOW[2]) } }, vertexShader: quadV, fragmentShader: `varying vec2 p;uniform float t,a,R,k;uniform vec3 c,c2;void main(){float r=length(p*vec2(1.,.85)),h=atan(p.y,p.x);
+float s=.5+.5*sin(h*9.+t*.8+sin(h*4.-t*.5)*1.6);s*=.55+.45*sin(h*17.-t*1.3);s=pow(max(s,0.),1.7)*smoothstep(3.,8.,r)*exp(-r*.095);float g=r-R;float w=g<0.?exp(g*.55):exp(-g*3.);
+gl_FragColor=vec4(c*s*a*.5+c2*w*k,1.);}` }), .035, .6); floor.renderOrder = 5;
+  beam = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 4.6, 34, 40, 1, true), addMat({ side: THREE.DoubleSide, uniforms: { c: { value: new THREE.Vector3() }, t: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform vec3 c;uniform float t;void main(){float s=.5+.5*sin(u.x*62.83+t*2.)*sin(u.x*37.7-t*3.1);gl_FragColor=vec4(c*pow(1.-u.y,2.2)*(.35+.65*s),1.);}' })); beam.position.set(0, 17, .4); scene.add(beam);
+  sp = sparks(700); sm = smoke(34); coins = coinRain(110);
+  comp = new EffectComposer(R3, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })); comp.addPass(new RenderPass(scene, cam)); bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .5, .65, 1.05); comp.addPass(bloom); fin = new ShaderPass(FIN); comp.addPass(fin);
+}
+/* ===== カメラ: 場面ごとの置き場所へ、なめらかに寄る ===== */
+const SHOT = { table: { y: 0, z: 0, hw: 7.35, hz: 9.2, el: .86, k: 2.2 }, reach: { y: .5, z: 3.4, hw: 7.35, hz: 9.2, el: .66, k: 2.4 }, drop: { y: 2.6, z: .6, hw: 6.6, hz: 0, el: .58, k: 4 }, peek: { y: 2.6, z: .2, hw: 5.3, hz: 0, el: .5, k: 1.7 }, flip: { y: 3.4, z: 0, hw: 5.1, hz: 0, el: .72, k: 5 }, win: { y: .5, z: .1, hw: 7.35, hz: 9.2, el: 1.02, k: 1.9 } };
+const C = { ...SHOT.table };
+const minY = f => { let m = 1e9; for (const [y, z] of [[0, 0], [TT, 0], [0, -TD], [TT, -TD]]) m = Math.min(m, y * Math.cos(f) - z * Math.sin(f)); return m; }, v3 = new THREE.Vector3(), tc = new THREE.Color(), lerp = (a, b, k) => a + (b - a) * k, vis = (u, c, a) => u.value.set(c[0] * a, c[1] * a, c[2] * a);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? .25 : 1;
+function draw(t, dt, rd = dt) {
+  const s = SHOT[st.shot]; for (const k in C) C[k] = lerp(C[k], s[k], 1 - Math.exp(-dt * s.k)); const asp = W / H, tn = Math.tan(cam.fov * Math.PI / 360), d = Math.max(C.hw / (tn * asp), 9.5 / tn * (H < 640 ? 1.12 : .8)) + Math.max(0, C.hz - C.z) * Math.cos(C.el), sh = st.trauma ** 2 * calm, az = Math.sin(t * .4) * .035;
+  const n = i => Math.sin(t * (47 + i * 13) + i * 2.1) * .6 + Math.sin(t * (83 + i * 7) + i) * .4;
+  cam.position.set(Math.sin(az) * Math.cos(C.el) * d + n(0) * sh * 1.1, C.y + Math.sin(C.el) * d + n(1) * sh * 1.1, C.z + Math.cos(C.el) * Math.cos(az) * d); cam.lookAt(n(2) * sh * .5, C.y, C.z); cam.rotateZ(n(3) * sh * .035);
+  st.trauma = Math.max(0, st.trauma - dt * 1.5);
+  st.tiles.forEach((q, i) => { const o = hand3[i], f = -Math.PI / 2 * q.fall; o.rotation.set(-.07 * (1 - q.fall) + f, q.spin * Math.PI * 2, q.hop * .06 * Math.sin(i * 2.4)); o.position.y = q.hop - minY(f); o.position.z = 9.2 + q.fall * .3; o.look(q.heat); o.U.uInkGlow.value = LOOK[q.heat].glow * (.8 + .35 * Math.sin(t * 8 - i * .55)); });
+  const b = st.big, f = Math.PI / 2 - b.th; big3.visible = b.on; big3.rotation.set(f, 0, b.roll); big3.position.set(0, -minY(f) * BS + Math.max(0, b.y) * 26, -4.4 + (b.th > Math.PI / 2 ? (b.th - Math.PI / 2) * 6.1 : 0));
+  /* 大きい牌は、柄の色を残したまま金になる */
+  if (b.gold !== big3.g) { big3.g = b.gold; for (const q of big3.mats) { q.color.set('#f4ead2').lerp(tc.set('#ffb12e'), b.gold); q.metalness = b.gold; q.roughness = .3 - .04 * b.gold; } big3.U.uRim.value = b.gold ? .16 : .22; vis(big3.U.uGlow, GLOW[b.gold ? 3 : 2], 1); }
+  const hc = GLOW[st.hot], pu = .75 + .25 * Math.sin(t * 8), up = 1 - st.hush * .85;
+  key.intensity = 2000 * (1 - st.hush * .9) * (1 - st.win * .5) * (b.on ? .5 : 1); key.color.set('#ffe6bd').lerp(tc.set('#ffb08a'), st.red * (1 - st.win)); table.material.color.set('#0a5a3f').lerp(tc.set('#520504'), st.red).multiplyScalar(1 - st.win * .35); scene.environmentIntensity = (b.on ? lerp(.42, .36, st.win) : .85) * (1 - st.hush * .5);
+  handL.color.setRGB(...hc.map(x => x / 3)); handL.intensity = st.hot ? lerp(34, 46, st.win) * pu * up : 0; vis(spill.material.uniforms.c, hc, st.hot ? (st.hot === 1 ? .3 : .16) * pu * up * (1 - st.win * .5) : 0);
+  bigL.color.setRGB(1, st.win ? .7 : .3, st.win ? .3 : .1); bigL.intensity = b.on && b.y <= 0 ? (st.win ? 12 * st.win : 12 * pu) : 0;
+  vis(led.material.uniforms.c, st.hot ? hc : [.9, .55, .15], (st.hot ? lerp(.4, .2, st.win) : .08) * up); led.material.uniforms.t.value = t * (st.hot > 1 ? 1.6 : .5);
+  vis(crack.material.uniforms.c, st.win ? GLOW[3] : GLOW[2], st.crack * .55 * (.75 + .25 * Math.sin(t * 5))); crack.material.uniforms.r.value = st.crackR || 0;
+  const F = floor.material.uniforms; F.t.value = t; F.a.value = st.rays; F.R.value = st.ring * 24; F.k.value = Math.max(0, 1 - st.ring) ** 1.5 * .6; vis(F.c2, st.win ? GLOW[3] : GLOW[2], 1);
+  vis(beam.material.uniforms.c, st.win ? GLOW[3] : GLOW[2], st.beam); beam.material.uniforms.t.value = t; beam.visible = st.beam > .01;
+  for (let i = 0; i < bulbs.count; i++) { const o = bulbs.ord[i], v = st.win ? (Math.sin(t * 16 - o * 1.1) > 0 ? 3.2 : .5) : st.hot ? (Math.sin(t * 10 - o * .9) > .1 ? 2.6 : .25) : (Math.floor(o / 1.36 - t * 4) % 3 ? .45 : 2.1), c = st.hot === 1 ? [.35, .7, 1] : st.hot === 2 ? [1, .28, .1] : [1, .66, .25]; bulbs.setColorAt(i, tc.setRGB(c[0] * v * up, c[1] * v * up, c[2] * v * up)); } bulbs.instanceColor.needsUpdate = true;
+  if (st.hot > 1 && !st.hush) for (let i = 0; i < 2; i++) if (Math.random() < .6) sp.add({ x: rnd(7, -7), y: .2, z: 9 + rnd(.6, -.9), vx: rnd(.8, -.8), vy: rnd(5, 2), vz: rnd(.5, -1), g: -1.5, d: .8, s: rnd(.13, .05), c: hc });
+  if (st.win > .5 && Math.random() < .5) sp.add({ x: rnd(10, -10), y: rnd(16, 8), z: rnd(8, -10), vx: rnd(1, -1), vy: -1, vz: 0, g: .8, d: .5, s: rnd(.17, .06), c: GLOW[3] });
+  sp.step(dt); sm.step(dt); coins.step(dt);
+  const u = fin.uniforms; u.uT.value = t % 10; u.uA.value = asp; u.uR.value = st.rip; v3.set(0, 1, .6).project(cam); u.uC.value.set(v3.x * .5 + .5, v3.y * .5 + .5); u.uCA.value = (.002 + sh * .02) * calm; u.uX.value = 1.02 + st.flash * 1.9 * (calm < 1 ? .3 : 1); u.uV.value = 1; st.flash *= Math.exp(-rd * 11); bloom.strength = .42 + st.flash * .5;
+  comp.render(dt);
+}
+/* ===== 文字: 金属の文字を1枚の絵として描く ===== */
+function metal(cv, txt, size, kind, tilt = -.07) {
+  if (H < 640) size *= .72; const D = Math.min(2, devicePixelRatio || 1), w = W, h = 230; if (cv.width !== w * D) { cv.width = w * D; cv.height = h * D; } const g = cv.getContext('2d'); g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, w, h); g.font = `400 ${size}px "Dela Gothic One","Hiragino Sans",sans-serif`; const mw = g.measureText(txt).width, s = Math.min(1, w * .88 / mw); g.translate(w / 2, h / 2); g.transform(s, tilt * s, -.1 * s, s, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const gr = (...a) => { const q = g.createLinearGradient(0, -size * .48, 0, size * .48); a.forEach(([p, c]) => q.addColorStop(p, c)); return q; }, stk = (c, l, dy = 0) => { g.strokeStyle = c; g.lineWidth = size * l; g.strokeText(txt, 0, dy); };
+  g.shadowColor = kind === 'red' ? '#ff3a10' : '#ffa21a'; g.shadowBlur = 26 * D; stk('#1c0402', .34, size * .05); g.shadowBlur = 0; stk('#1c0402', .34, size * .05); stk(gr([0, '#fff6c8'], [.35, '#e9a23a'], [.5, '#7a3a06'], [.56, '#ffdf8a'], [1, '#a35a10']), .22); stk(kind === 'red' ? '#4d0200' : '#5a1a00', .12);
+  g.fillStyle = kind === 'red' ? gr([0, '#ffd9b0'], [.3, '#ff6a35'], [.5, '#e01408'], [.52, '#9c0502'], [1, '#ff4a20']) : gr([0, '#fffdf0'], [.28, '#ffe98a'], [.5, '#ffc22e'], [.52, '#d87a06'], [.8, '#ffd24a'], [1, '#fff3b8']); g.fillText(txt, 0, 0);
+  g.strokeStyle = '#ffffffb0'; g.lineWidth = Math.max(1, size * .014); g.strokeText(txt, 0, -size * .012);
 }
 /* ===== 進行 ===== */
-const ez = { out: k => 1 - (1 - k) ** 3, in: k => k ** 3, io: k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2, back: k => 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2 };
+const ez = { out: k => 1 - (1 - k) ** 3, in: k => k ** 3, io: k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2, li: k => k };
 const acts = new Set(); class Stop extends Error {}
-function tw(ms, f, e = ez.out, me = run) { return new Promise((res, rej) => { const a = { t: 0, ms, f, e, res, rej, me }; acts.add(a); }); }
-const wait = ms => tw(ms, () => {});
-const kick = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }, telop = t => { $('telop').textContent = t; $('telop').className = ''; if (t) kick($('telop'), 'on'); };
-const jolt = v => { st.jolt = v; if (v > 1 || !has3()) kick(app, 'shake'); if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {} };
-const bg = p => p.catch(e => { if (!(e instanceof Stop)) throw e; });
+const tw = (ms, f, e = ez.out) => new Promise((res, rej) => acts.add({ t: 0, ms, f, e, res, rej })), wait = ms => tw(ms, () => {});
+const kick = (el, c) => { el.className = ''; void el.offsetWidth; el.className = c; }, telop = (t, kind, size = 112) => { if (!t) { if ($('telop').className === 'on') $('telop').className = 'off'; return; } metal($('telop'), t, size, kind); $('telop').dataset.t = t; kick($('telop'), 'on'); };
+const bg = p => p.catch(e => { if (!(e instanceof Stop)) throw e; }), shake = v => { st.trauma = Math.min(1, Math.max(st.trauma, v)); if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {} };
+const hold = async ms => { st.ts = .04; await tw(ms * .04, () => {}); st.ts = 1; };      // 当たった瞬間に時間を止める
+const blast = (n, c, v, o = {}) => { for (let i = 0; i < n; i++) { const a = rnd(6.283), e = rnd(o.e || 1.1, .08), s = v * rnd(1, .3); sp.add({ x: Math.cos(a) * (o.r || 3.6), y: o.y || .4, z: .6 + Math.sin(a) * (o.r || 3.6) * 1.2, vx: Math.cos(a) * Math.cos(e) * s, vy: Math.sin(e) * s, vz: Math.sin(a) * Math.cos(e) * s, c, d: 1 / rnd(1.5, .5), s: rnd(.2, .07) }); } };
+const puff = (n, c, a = .42) => { for (let i = 0; i < n; i++) { const h = i / n * 6.283 + rnd(.2), v = rnd(24, 13); sm.add({ at: [Math.cos(h) * 3.6, .8, .6 + Math.sin(h) * 4.4], v: [Math.cos(h) * v, rnd(3, .5), Math.sin(h) * v], z: rnd(4, 2.2), g: 4.5, a, d: rnd(1.3, .8), c }); } };
 async function heat(n) {
-  const c = GLOW[n];
-  await Promise.all(st.tiles.map(async (s, i) => { await tw(1 + i * 42, () => {}); S.pin(i + n * 3 - 3); burst(an.hx0 + (an.hx1 - an.hx0) * (i + .5) / N, an.hy, 12, c, 260, { up: 1, s: 6, life: .6 }); let done = false; await tw(330, k => { s.spin = k; s.hop = Math.sin(Math.min(1, k) * Math.PI) * 1.1; if (k > .4 && !done) { done = true; s.heat = n; } }); s.spin = s.hop = 0; })); st.hot = n;
+  await Promise.all(st.tiles.map(async (s, i) => { await wait(1 + i * 42); S.pin(i + n * 3 - 3); const x = (i - (N - 1) / 2) * 1.03; for (let j = 0; j < 9; j++) sp.add({ x, y: .7, z: 9.3, vx: rnd(5, -5), vy: rnd(13, 4), vz: rnd(3, -4), c: GLOW[n], d: 1.5, s: rnd(.16, .06) }); let done = false; await tw(340, k => { s.spin = k; s.hop = Math.sin(Math.min(1, k) * Math.PI) * 1.25; if (k > .4 && !done) { done = true; s.heat = n; st.hot = n; } }); s.spin = s.hop = 0; }));
 }
 let grab = null;
 async function play() {
   const me = ++run; for (const a of acts) a.rej(new Stop()); acts.clear(); reset(); $('go').hidden = true; audioOn();
   try {
-    S.slam(); telop('リーチ'); jolt(.5); bg(tw(500, k => st.red = k)); burst(W / 2, H * .5, 60, GLOW[2], 620); await wait(650); telop('');
-    await heat(1); S.heart(); await wait(420); S.heart(); bg(tw(900, k => st.zoom = k, ez.io)); await wait(260);
-    await heat(2); S.red(); telop('激アツ'); jolt(.4); ring(W / 2, an.hy, GLOW[2], W); await wait(620); telop('');
-    /* 牌が落ちてくる */
-    st.hush = 0; await tw(260, k => st.hush = k); st.big.on = true; await tw(430, k => { st.big.y = 1 - k; st.big.roll = (1 - k) * 1.3; }, ez.in); st.big.y = 0; st.big.roll = 0; st.hush = 0;
-    S.slam(); S.low(); jolt(1.5); kick($('fl'), 'on'); burst(an.x, an.y, 130, GLOW[2], 900, { w: an.w, h: an.w * .7 }); burst(an.x, an.y, 60, GLOW[3], 640); ring(an.x, an.y, '#ffe9b0', W * 1.1, 26); ring(an.x, an.y, GLOW[2], W * .75); bg(tw(620, k => st.dust = k)); 
-    st.tiles.forEach((s, i) => bg(tw(300 + Math.abs(i - 6) * 14, k => s.hop = Math.sin(k * Math.PI) * (1.5 - Math.abs(i - 6) * .12), k => k))); await wait(420);
+    S.slam(); telop('リーチ'); shake(.55); st.flash = .35; st.shot = 'reach'; bg(tw(600, k => st.red = k)); await wait(760); telop('');
+    await heat(1); S.heart(); await wait(420); S.heart(); await wait(260);
+    await heat(2); S.red(); telop('激アツ', 'red', 124); shake(.6); st.flash = .4; bg(tw(700, k => st.ring = k)); await wait(820); telop('');
+    /* 暗転 → 光の柱 → 牌が落ちる */
+    st.shot = 'drop'; bg(tw(420, k => st.hush = k)); await tw(520, k => st.beam = .32 * k); S.heart(); await wait(260);
+    const b = st.big; b.on = true; await tw(330, k => { b.y = 1 - k; b.roll = (1 - k) * .9; }, ez.in); b.y = 0; b.roll = 0;
+    S.slam(); S.low(); S.crash(); shake(1); st.hush = 0; st.flash = 1; st.beam = 0; st.crackR = 0; st.crack = 1.6; blast(170, GLOW[2], 30); blast(60, GLOW[3], 38, { e: .6 }); puff(18, '#a8503a'); bg(tw(520, k => st.rip = k, ez.li)); bg(tw(800, k => st.ring = k)); bg(tw(260, k => st.crackR = k * 1.1)); 
+    st.tiles.forEach((s, i) => bg(tw(340 + Math.abs(i - 6) * 16, k => s.hop = Math.sin(k * Math.PI) * (2 - Math.abs(i - 6) * .16), ez.li))); await hold(70); bg(tw(1600, k => st.crack = 1.6 - k * 1.15)); await wait(480);
     /* 指でめくる */
-    $('hint').className = 'on'; const b = st.big; let auto = 0;
-    await new Promise((res, rej) => { grab = { y: null, th: 0, end: res }; bg((async () => { for (;;) { await wait(100); if (!grab) return; if (grab.y === null && ++auto > 55) { const g = grab; grab = null; g.end(); return; } } })().catch(e => { rej(e); throw e; })); });
-    grab = null; $('hint').className = ''; S.heart(); const t0 = b.th;
-    await tw(420, k => b.th = t0 + (1.62 - t0) * k, ez.io); await wait(150); await tw(210, k => b.th = 1.62 + (Math.PI - 1.62) * k, ez.in); b.th = Math.PI;
+    st.shot = 'peek'; $('hint').className = 'on'; let auto = 0;
+    await new Promise((res, rej) => { grab = { y: null, end: res }; bg((async () => { for (;;) { await wait(100); if (!grab) return; if (grab.y === null && ++auto > 55) { const g = grab; grab = null; g.end(); return; } } })().catch(e => { rej(e); throw e; })); });
+    grab = null; $('hint').className = ''; S.heart(); const t0 = b.th; bg(tw(500, k => { st.hush = k * .55; }));
+    await tw(560, k => b.th = t0 + (1.66 - t0) * k, ez.io); await wait(230); st.shot = 'flip'; await tw(190, k => b.th = 1.66 + (Math.PI - 1.66) * k, ez.in); b.th = Math.PI;
     /* ツモ */
-    S.up(); S.fan(); jolt(2); kick($('fl'), 'on'); st.win = .001; bg(tw(700, k => { st.win = k; st.rays = k; })); st.hot = 3; st.tiles.forEach(s => s.heat = 3); telop('ツモ');
-    burst(an.x, an.y, 220, GLOW[3], 1150, { s: 9, life: 1.2 }); burst(an.x, an.y, 80, '#fff3b0', 700, { s: 10 }); ring(an.x, an.y, '#fff', W * 1.4, 34); ring(an.x, an.y, GLOW[3], W); bg(tw(620, k => st.dust = k));
-    await wait(420); st.tiles.forEach((s, i) => bg((async () => { await tw(1 + i * 55, () => {}); await tw(260, k => s.fall = k, ez.in); S.tap(); s.fall = 1; burst(an.hx0 + (an.hx1 - an.hx0) * (i + .5) / N, an.hy, 9, GLOW[3], 260, { up: 1 }); await tw(130, k => s.fall = 1 - Math.sin(k * Math.PI) * .09, k => k); s.fall = 1; })())); await wait(500);
-    bg(tw(700, k => st.calm = k)); await wait(350); telop(''); await tw(1100, k => $('pts').textContent = (Math.round(100 * 308 ** k / 1) === 30800 || k >= 1 ? 30800 : Math.round(308 ** k) * 100) + '点', k => k); S.slam(); jolt(.6); await wait(1300);
+    S.up(); S.fan(); shake(1); st.flash = 1.1; st.hush = 0; b.gold = 1; st.hot = 3; st.win = .001; st.crackR = 1.1; st.crack = 2; blast(230, GLOW[3], 36, { e: 1.35 }); puff(16, '#d8a050', .34); telop('ツモ', 'gold', 150); bg(tw(560, k => st.rip = k, ez.li)); bg(tw(900, k => st.ring = k)); await hold(110);
+    bg(tw(500, k => st.win = k)); bg(tw(700, k => { st.rays = k; })); bg(tw(1500, k => st.crack = 2 - k * 1.5)); st.tiles.forEach(s => s.heat = 3); await wait(700); st.shot = 'win';
+    bg((async () => { for (let i = 0; i < 90; i++) { coins.add({ x: rnd(9.5, -9.5), y: rnd(26, 18), z: rnd(6, -12), vx: rnd(2, -2), vz: rnd(1.5, -1.5), vy: rnd(0, -12) }); await wait(22); } })());
+    st.tiles.forEach((s, i) => bg((async () => { await wait(1 + i * 55); await tw(260, k => s.fall = k, ez.in); S.tap(); for (let j = 0; j < 6; j++) sp.add({ x: (i - 6) * 1.03, y: .3, z: 10, vx: rnd(4, -4), vy: rnd(8, 2), vz: rnd(4, 0), c: GLOW[3], d: 2, s: .1 }); await tw(130, k => s.fall = 1 - Math.sin(k * Math.PI) * .09, ez.li); s.fall = 1; })())); await wait(560); telop(''); bg(tw(900, k => st.rays = 1 - k * .45)); await wait(200);
+    $('pts').className = 'on'; let shown = -1; await tw(1300, k => { const v = k >= 1 ? 30800 : Math.round(308 ** k) * 100; if (v !== shown) { shown = v; metal($('pts'), v.toLocaleString() + '点', 74, 'gold', 0); } }, ez.li); $('pts').dataset.v = shown; kick($('pts'), 'on hit'); S.slam(); shake(.5); st.flash = .5; blast(70, GLOW[3], 24); await wait(1300);
     $('go').textContent = 'もう1回'; $('go').hidden = false;
   } catch (e) { if (!(e instanceof Stop)) throw e; } finally { if (me === run) grab = null; }
 }
 app.addEventListener('pointerdown', e => { if (grab && !e.target.closest('button')) { grab.y = e.clientY; grab.t = performance.now(); } });
-app.addEventListener('pointermove', e => { if (!grab || grab.y === null) return; const p = Math.max(0, grab.y - e.clientY) / (H * .24); st.big.th = Math.min(1.35, p * 1.35); if (Math.random() < .35) S.rub(); if (p > .15) burst(an.x, an.y, 2, GLOW[3], 300); if (p >= 1) { const g = grab; grab = null; g.end(); } });
+app.addEventListener('pointermove', e => { if (!grab || grab.y === null) return; const p = Math.max(0, grab.y - e.clientY) / (H * .24); st.big.th = Math.min(1.35, p * 1.35); if (Math.random() < .35) S.rub(); if (p > .1) for (let i = 0; i < 2; i++) sp.add({ x: rnd(3.4, -3.4), y: .3, z: 2 + rnd(2), vx: rnd(4, -4), vy: rnd(9, 2), vz: rnd(8, 2), c: GLOW[3], d: 1.8, s: .1 }); if (p >= 1) { const g = grab; grab = null; g.end(); } });
 addEventListener('pointerup', () => { if (!grab || grab.y === null) return; if (performance.now() - grab.t < 220 || st.big.th > .5) { const g = grab; grab = null; g.end(); } else { grab.y = null; st.big.th = 0; } });
 $('go').onclick = play;
-function setMode(m) { if (m !== 'b' && !R3) { try { make3(); } catch (e) { $('hint').textContent = 'この端末では3Dを表示できません'; $('hint').className = 'on'; m = 'b'; } } mode = m; run++; for (const a of acts) a.rej(new Stop()); acts.clear(); grab = null; reset(); st.red = 0; $('go').textContent = 'リーチ'; $('go').hidden = false; $('c3').style.display = m === 'b' ? 'none' : ''; $('c2').style.display = m === 'b' ? '' : 'none'; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); size(); }
-$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { audioOn(); S.tap(); setMode(b.dataset.m); } };
-function size() { W = app.clientWidth; H = app.clientHeight; DPR = Math.min(2, devicePixelRatio || 1); for (const c of [$('c2'), $('fx')]) { c.width = W * DPR; c.height = H * DPR; } g2 = $('c2').getContext('2d'); gf = $('fx').getContext('2d'); if (R3) { R3.setPixelRatio(DPR); R3.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); } }
-addEventListener('resize', size); reset(); setMode(new URLSearchParams(location.search).get('m') || 'c');
-let last = performance.now(); window.ST = st; window.FR = { n: 0, ms: 0 };
-requestAnimationFrame(function loop(now) { const dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now;
+/* 重い端末では、細かさ → 光のにじみ の順に自動で下げる */
+function size() { W = app.clientWidth; H = app.clientHeight; DPR = Math.min([1, 1.5, 2][quality], devicePixelRatio || 1); if (!R3) return; R3.setPixelRatio(DPR); R3.setSize(W, H, false); comp.setPixelRatio(DPR); comp.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+addEventListener('resize', size); reset(); window.ST = st; window.FR = { n: 0, ms: 0, q: () => quality, low: () => { if (quality) { quality--; size(); } } };
+try { await build(); size(); draw(0, .016); $('go').hidden = false; } catch (e) { console.error(e); $('hint').innerHTML = 'この端末では3Dを表示できません'; $('hint').className = 'on'; throw e; }
+let last = performance.now(), slow = 0, cnt = 0;
+requestAnimationFrame(function loop(now) { const real = Math.max(0, now - last) / 1000, dt = Math.min(.05, real) * st.ts, t = now / 1000; last = now;
+  if (!document.hidden && real < .25) { slow += real; if (++cnt === 50) { if (slow / 50 > .024 && quality > 0) { quality--; size(); } slow = cnt = 0; } }
   for (const a of [...acts]) { a.t += dt * 1000; const k = Math.min(1, a.t / a.ms); a.f(a.e(k)); if (k >= 1) { acts.delete(a); a.res(); } }
-  st.jolt *= Math.exp(-dt * 7); const q = performance.now(); if (has3()) draw3(t); else draw2(t); drawF(t, dt); FR.n++; FR.ms += performance.now() - q; requestAnimationFrame(loop); });
+  const q = performance.now(); draw(t, dt, Math.min(.05, real)); FR.n++; FR.ms += performance.now() - q; requestAnimationFrame(loop); });
 </script></body></html>
