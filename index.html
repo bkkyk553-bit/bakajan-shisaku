@@ -10,7 +10,7 @@
 :root{color-scheme:dark;--felt:#0f4a40;--felt2:#0a342d;--ink:#fff6e2;--gold:#f6c945;--red:#e2231a;--blue:#2f8fff;
 --tel:"Dela Gothic One","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;--min:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:var(--felt2);color:var(--ink);font:15px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -84,18 +84,28 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #board.on{display:flex}#board>:first-child{margin-top:auto}#board>.big-btn:last-child{flex:none;margin-bottom:auto}#board .big-btn{touch-action:pan-y}#board h2{margin:0;font:400 30px/1.2 var(--tel)}#board p{margin:0;font-weight:700}#board .place{font:26px/1.2 var(--tel);color:var(--gold)}#board .sum{white-space:nowrap}#board .sum small{font-size:.45em}
 #board input{width:100%;max-width:300px;height:50px;border:0;border-radius:12px;background:#fff6e2;color:#1a1210;font:700 20px/1 "Hiragino Sans",sans-serif;text-align:center;user-select:text;-webkit-user-select:text}#board label{font-weight:700;margin-bottom:-6px}
 #board ol{list-style:none;margin:0;padding:0;width:100%;max-width:400px;text-align:left}#board li{display:flex;align-items:center;gap:10px;padding:5px 8px;border-bottom:1px solid #fff3}#board li i{font:20px/1 var(--tel);width:1.4em;color:var(--gold)}#board li span{flex:1;font-weight:700;line-height:1.3}#board li small{display:block;font-size:12px;font-weight:400;color:#ffd9c9}#board li b{font:18px/1 var(--tel)}#board li.me{background:#f6c945;color:#5c0d06;border-radius:8px}#board li.me i,#board li.me small{color:inherit}
-#items{position:absolute;inset:calc(var(--st) + 30px) 0 0;z-index:4;display:none;flex-direction:column;gap:clamp(6px,1.4vh,12px);padding:clamp(8px,1.6vh,16px) 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--felt2)}
-#items.on{display:flex}#items h2{margin:0;font:400 clamp(20px,6.4vw,28px)/1.2 var(--tel);text-align:center}
-#items button{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;background:#fff6e2;color:#1a1210;box-shadow:0 4px 0 #0006;font-weight:700;font-size:14px;line-height:1.35;overflow:hidden;padding:4px 8px}
-#items button b{font:400 clamp(20px,6.4vw,27px)/1.15 var(--tel);color:#a30d08}
-#items .art{display:flex;gap:2px}#items .art .t{width:clamp(18px,3vh,27px);aspect-ratio:3/4}
-#items .none{flex:0 0 44px;background:none;box-shadow:inset 0 0 0 2px #fff6;color:var(--ink)}
-#items.shop{display:none}#items.shop.on{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(3,minmax(0,1fr)) 44px}#items.shop h2,#items.shop .none{grid-column:1/-1}#items.shop h2{display:flex;justify-content:space-between;align-items:center}#items h2 i{order:3;flex-basis:100%;font:700 12px/1.4 "Hiragino Sans",sans-serif;text-align:left;opacity:.8}#items.shop h2{flex-wrap:wrap}#items h2 small{font-size:.72em;color:var(--gold)}
-#items.shop button b{font-size:clamp(17px,5.2vw,23px);white-space:nowrap}#items em{font-style:normal;font-size:.72em;margin-left:6px;padding:1px 7px;border-radius:9px;background:#1a1210;color:var(--gold)}#items.shop button{font-size:clamp(11px,3.4vw,13px);padding:4px}#items.shop .none{font-size:15px}#items.shop .art .t{width:clamp(12px,2.4vh,17px)}
-#items button:disabled{background:#8f9b8c;box-shadow:none;color:#1a1210}#items button:disabled b{color:#1a1210}#items button:disabled .art{opacity:.45}
+#app:has(#items.on) #run,#app:has(#items.on) #recb,#app:has(#items.on) #snd{visibility:hidden}
+#items{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;justify-content:center;gap:clamp(7px,1.3vh,12px);padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--felt2)}
+#items.on{display:flex}#items h2{margin:0 0 2px;font:400 clamp(25px,8vw,34px)/1.2 var(--tel);text-align:center}
+#items button{flex:0 1 150px;min-height:0;display:flex;align-items:center;gap:12px;border-radius:14px;background:#fff6e2;color:#1a1210;box-shadow:0 4px 0 #0006;padding:6px 12px;text-align:left}
+#items .tx{flex:1;font-weight:700;font-size:clamp(13px,3.9vw,16px);line-height:1.35}#items .tx b{display:block;font:400 clamp(21px,6.6vw,28px)/1.2 var(--tel);color:#a30d08;white-space:nowrap}
+#items em{flex:none;font:400 clamp(18px,5.6vw,24px)/1 var(--tel);padding:10px 11px;border-radius:12px;background:#1a1210;color:var(--gold);white-space:nowrap}
+#items .art{flex:none;display:flex;justify-content:center;gap:3px;width:clamp(96px,31vw,132px)}#items .art .t{flex:none;width:clamp(30px,min(9.6vw,6vh),42px)}#items .art .back{aspect-ratio:3/4}#items .art .lv{display:none}
+#items .up{display:block;text-align:center}#items button:not(.wide) .art:has(.up){gap:8px}#items button:not(.wide) .up .t{width:clamp(28px,8.4vw,36px)}#items .up i{display:block;margin-top:7px;font:700 15px/1.2 "Hiragino Sans",sans-serif;white-space:nowrap}#items .up .t{margin:auto}
+#items .wide{flex-wrap:wrap;gap:4px 12px;align-content:center;flex-basis:170px}#items .wide .art{width:100%;gap:2px}#items .wide .up{flex:1}#items .wide .art .t{width:min(100%,30px)}#items .wide .up i{font-size:11px;margin-top:6px}
+#items.shop button{flex-basis:104px}#items.shop h2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}#items h2 small{font-size:.76em;color:var(--gold)}#items h2 i{order:3;flex-basis:100%;font:700 13px/1.5 "Hiragino Sans",sans-serif;text-align:left;color:#d6e6dd}
+#items .none{flex:0 0 48px!important;justify-content:center;background:none;box-shadow:inset 0 0 0 2px #fff6;color:var(--ink);font-weight:700;font-size:16px}
+#items .hit{background:var(--gold);transform:scale(1.03)}
+#items button:disabled{background:#93a097;box-shadow:none}#items button:disabled b{color:#1a1210}#items button:disabled .art{opacity:.4}#items button:disabled em{background:#0000;color:#1a1210;box-shadow:inset 0 0 0 2px #1a121066}
+@media(max-width:350px){#items .up i{font-size:12px}#items .tx b{font-size:19px}#items em{font-size:16px;padding:8px}#items button{gap:9px}}
+@media(max-height:620px){#items em{padding:7px 9px}#items.shop .tx{font-size:clamp(12px,3.6vw,14px);line-height:1.25}#items.shop button{padding:3px 12px}#items.shop .art .t{width:28px}#items.shop h2{font-size:24px}}
+/* アシスト: 赤い矢印=おすすめ、緑の「安」=安全な牌 */
+#hand .t.tip,#zoom .t.tip{overflow:visible}.t.tip::before{content:"";position:absolute;z-index:4;left:50%;top:-11px;margin-left:-9px;border:9px solid #0000;border-top:12px solid #ff2e1f;border-bottom:0;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);animation:tip .5s infinite alternate ease-in-out}#zoom .t.tip::before{top:-5px;margin-left:-12px;border-width:14px 12px 0}
+@keyframes tip{to{transform:translateY(4px)}}
+.t.safe::after{content:"安";position:absolute;left:0;bottom:0;padding:0 2px;border-radius:0 4px 0 0;background:#0b7a3e;color:#fff;font:700 10px/1.35 "Hiragino Sans",sans-serif}#zoom .t.safe::after{font-size:14px;padding:0 3px}
+#waits .note em{display:block;font-style:normal;color:#ffd9c9}#waits .note em i{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:9px;background:#d8261a;color:#fff}
 .sub-btn small{display:block;font-size:12px;line-height:1.3;color:var(--gold)}.sub-btn:disabled{opacity:.45}.ry{color:var(--gold)}
 #items .hit{background:var(--gold);transform:scale(1.03)}
-@media(max-height:620px){#items .art{display:none}}
 .big-btn i{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold)}
 .big-btn span{position:relative}
 .big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}
@@ -267,7 +277,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div id="tools"><button id="recb">記録</button><button id="snd" aria-pressed="true">音あり</button></div>
   <div id="run"></div><div id="board"></div>
   <div id="rays"></div><div id="telop"></div><div id="sticks"></div><div id="flash"></div>
-  <div id="rec"><h2>これまでの記録</h2><table><tbody id="rt"></tbody></table><p>色は、次の牌を見てから抽選しています。牌の並びは最初に決まったまま、変えていません。金と無音は必ず当たりです。仕込みとすり替えは、書いてある通りのことだけをします。裏金はゲームの中だけのお金で、合計点には入りません。鳴きとカンはまだありません。</p><button class="big-btn" id="fx" style="font-size:18px"></button><button class="big-btn" id="recx"><span>戻る</span></button></div>
+  <div id="rec"><h2>これまでの記録</h2><table><tbody id="rt"></tbody></table><p>色は、次の牌を見てから抽選しています。牌の並びは最初に決まったまま、変えていません。金と無音は必ず当たりです。仕込みとすり替えは、書いてある通りのことだけをします。裏金はゲームの中だけのお金で、合計点には入りません。鳴きとカンはまだありません。</p><button class="big-btn" id="fx" style="font-size:18px"></button><button class="big-btn" id="as" style="font-size:18px"></button><button class="big-btn" id="recx"><span>戻る</span></button></div>
 </div>
 
 <script>
@@ -530,7 +540,7 @@ let BREAKS = [
   { el: 'byobu', name: '金屏風', tel: '屏風の裏は、みかん箱', say: 'エコだ。エコ' },
   { el: 'wig', name: 'ご自慢の髪', tel: '※放送事故', say: '…見たな?' },
   { el: 'phone', name: '最後の見栄', tel: '実家の母から電話', say: '母ちゃん、今、生放送…' }];
-const rec = { rounds: 0, wins: 0, drag: 0, skip: 0, best: 0, total: 0, blue: [0, 0], red: [0, 0], gold: [0, 0], shake: [0, 0], ura: [0, 0], cry: [0, 0], pot: 0, rushes: 0, rushBest: 0, me: 25000, lv: {}, lap: 0, brk: 0, n: 0, r: 0, sum: 0, hp: 8000, up: 0, rank: [], name: '', money: 8, gain: 0, buy: {}, unit: 1, honba: 0, oya: 0, losses: 0, fx: true };
+const rec = { rounds: 0, wins: 0, drag: 0, skip: 0, best: 0, total: 0, blue: [0, 0], red: [0, 0], gold: [0, 0], shake: [0, 0], ura: [0, 0], cry: [0, 0], pot: 0, rushes: 0, rushBest: 0, me: 25000, lv: {}, lap: 0, brk: 0, n: 0, r: 0, sum: 0, hp: 8000, up: 0, rank: [], name: '', money: 8, gain: 0, buy: {}, unit: 1, honba: 0, oya: 0, losses: 0, fx: true, as: true };
 const FX = { get on() { return rec.fx; } };                       // 演出あり/なし
 try { Object.assign(rec, JSON.parse(localStorage.getItem('baka1') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('baka1', JSON.stringify(rec)); } catch (e) {} };
@@ -724,12 +734,12 @@ function setup(kinds) {                   // ラッシュ用: テンパイから
 }
 /* ===== 仕込み ===== 配る時だけ効く。打ち始めてからは山に触らない */
 const ITEMS = {
-  good: { cost: 4, name: '好配牌', text: 'あと1枚でテンパイの手', art: '234m567p', say: 'なんだ、その配牌は' },
+  good: { cost: 4, name: '好配牌', text: 'あと1枚でテンパイの手', art: '234m', say: 'なんだ、その配牌は' },
   stack: { cost: 5, name: '積み込み', text: '最初の4ツモで手が進む', art: '', say: '…今、山が動かなかったか' },
-  dora: { cost: 5, name: 'ドラ爆弾', text: 'ドラを3枚持つ', art: '555p', say: 'おい、ドラが見当たらんぞ' },
-  one: { cost: 8, name: '一色', text: '同じ種類の牌を10枚持つ', art: '123456789s', say: '牌の色が片寄っておらんか' },
-  gen: { cost: 4, name: '三元牌', text: '白發中を3・2・2枚持つ', art: '5556677z', say: '白も發も中も出てこんな…' },
-  oya: { cost: 2, name: '親を奪う', text: 'この局は親。点が1.5倍', art: '1z', say: 'その席は、わしの席だ' }
+  dora: { cost: 5, name: 'ドラ爆弾', text: 'ドラが3枚', art: '555p', say: 'おい、ドラが見当たらんぞ' },
+  one: { cost: 8, name: '一色', text: '同じ種類の牌が10枚', art: '123s', say: '牌の色が片寄っておらんか' },
+  gen: { cost: 4, name: '三元牌', text: '白發中が3・2・2枚', art: '567z', say: '白も發も中も出てこんな…' },
+  oya: { cost: 2, name: '親を奪う', text: 'この局は親。点が1.5倍になる', art: '1z', say: 'その席は、わしの席だ' }
 };
 function deal(oya, item = '') {            // 全部混ぜて13枚ずつ
   if (item === 'oya') oya = 0;
@@ -759,7 +769,7 @@ function deal(oya, item = '') {            // 全部混ぜて13枚ずつ
 /* カードを並べて1つ選ぶ。戻り値はカードの番号、選ばなければ -1 */
 function choose(title, cards, none = '', cls = '') {
   return new Promise(res => {
-    $('items').innerHTML = `<h2>${title}</h2>${cards.map((c, i) => `<button data-k="${i}" ${c.off ? 'disabled' : ''}><span class="art">${c.art}</span><b>${c.name}${c.cost ? `<em>${c.cost}両</em>` : ''}</b><span>${c.off || c.text}</span></button>`).join('')}${none ? `<button class="none" data-k="-1">${none}</button>` : ''}`;
+    $('items').innerHTML = `<h2>${title}</h2>${cards.map((c, i) => `<button data-k="${i}" class="${c.wide ? 'wide' : ''}" ${c.off ? 'disabled' : ''}><span class="art">${c.art}</span><span class="tx"><b>${c.name}</b><span>${c.text}</span></span>${c.tag ? `<em>${c.tag}</em>` : ''}</button>`).join('')}${none ? `<button class="none" data-k="-1">${none}</button>` : ''}`;
     $('items').className = 'on ' + cls; let done = false;
     $('items').onclick = async e => {
       const b = e.target.closest('button'); if (!b || b.disabled || done) return; done = true; const k = +b.dataset.k;
@@ -769,9 +779,9 @@ function choose(title, cards, none = '', cls = '') {
 }
 const priceOf = k => ITEMS[k].cost + 3 * (rec.buy[k] || 0);      // 同じ物は、買うたびに3両ずつ値上がり
 async function pickItem() {                // 裏金で仕込みを1つ買う
-  const list = ['oya', 'good', 'gen', 'stack', 'dora', 'one'], art = k => k === 'stack' ? '<span class="t back"></span>'.repeat(4) : parse(ITEMS[k].art).map(x => tileK(x)).join('');
+  const list = ['oya', 'good', 'gen', 'stack', 'dora', 'one'], art = k => k === 'stack' ? '<span class="t back"></span>'.repeat(3) : parse(ITEMS[k].art).map(x => tileK(x)).join('');
   const price = priceOf, off = k => k === 'oya' && !rec.oya ? '今はあなたが親' : price(k) > rec.money ? `あと${price(k) - rec.money}両 足りない` : '';
-  const i = await choose(`イカサマ屋<small>裏金 ${rec.money}両</small><i>同じ物は、買うたびに3両ずつ値上がり</i>`, list.map(k => ({ art: art(k), name: ITEMS[k].name, text: ITEMS[k].text, cost: price(k), off: off(k) })), '買わずに打つ', 'shop');
+  const i = await choose(`イカサマ屋<small>裏金 ${rec.money}両</small><i>同じ物は、買うたびに3両ずつ値上がり</i>`, list.map(k => ({ art: art(k), name: ITEMS[k].name, text: off(k) || ITEMS[k].text, tag: price(k) + '両', off: off(k) })), '買わずに打つ', 'shop');
   if (i < 0) return ''; rec.money -= price(list[i]); rec.buy[list[i]] = (rec.buy[list[i]] || 0) + 1; S.stick(); return list[i];
 }
 /* 局が終わるたびに、牌を鍛える。bonus: 勝った後は1 */
@@ -780,13 +790,13 @@ function lvCards(bonus) {
   const card = (ks, n, what) => ({ ks, n: n + bonus, what }), types = shuffle(['seq', 'one', 'zi', rnd() < .25 ? 'suit' : 'seq', own.length ? 'own' : 'one']).slice(0, 3);
   for (const t of types) {
     const b = Math.floor(rnd() * 3) * 9, a = Math.floor(rnd() * 7);
-    out.push(t === 'seq' ? card([b + a, b + a + 1, b + a + 2], 1, 'この3種類') : t === 'one' ? card([Math.floor(rnd() * 27)], 2, 'この牌') : t === 'zi' ? card([27 + Math.floor(rnd() * 7)], 3, 'この字牌') : t === 'own' ? card([any(own)], 2, '鍛えた牌をさらに') : card([...Array(9).keys()].map(i => b + i), 1, '萬筒索'[b / 9] + '子ぜんぶ'));
+    out.push(t === 'seq' ? card([b + a, b + a + 1, b + a + 2], 1, 'この3種類') : t === 'one' ? card([Math.floor(rnd() * 27)], 2, 'この牌') : t === 'zi' ? card([27 + Math.floor(rnd() * 7)], 3, 'この字牌') : t === 'own' ? card([any(own)], 2, '鍛えた牌') : card([...Array(9).keys()].map(i => b + i), 1, '萬筒索'[b / 9] + '子ぜんぶ'));
   }
   return out;
 }
 const lvApply = c => c.ks.forEach(k => rec.lv[k] = lvOf(k) + c.n);
 async function levelUp() {
-  const cs = lvCards(rec.up - 1), i = await choose('牌を鍛えろ', cs.map(c => ({ art: c.ks.map(k => tileK(k)).join(''), name: `${c.what} レベル+${c.n}`, text: `手に1枚あるごとに、点が${2 ** c.n}倍` })));
+  const cs = lvCards(rec.up - 1), i = await choose('牌を鍛えろ', cs.map(c => ({ wide: c.ks.length > 3, art: c.ks.map(k => `<span class="up">${tileK(k)}<i>${lvOf(k)}→${lvOf(k) + c.n}</i></span>`).join(''), name: `レベル+${c.n}`, text: `${c.what}<br>1枚ごとに`, tag: `点×${2 ** c.n}` })));
   lvApply(cs[i]); rec.up = 0; save();
 }
 const earn = n => { rec.money += n; rec.gain += n; };      // 裏金。点数には入らない
@@ -941,6 +951,16 @@ const foot = h => $('foot').innerHTML = h;
 function ask(yes, no) {
   return new Promise(res => { foot(`<button class="sub-btn" id="no">${no}</button><button class="big-btn hot" id="yes"><span>${yes}</span></button>`); $('yes').onclick = () => { foot(''); res(true); }; $('no').onclick = () => { foot(''); res(false); }; });
 }
+/* 捨て牌アシスト。手が進む牌が一番多く残る切り方を選ぶ。同じくらいなら、鍛えた牌とドラを残す。
+   使うのは自分から見えている牌だけ(山の中身と相手の手は見ない) */
+function advise(G, all, info) {
+  const c = countOf(all.map(kindOf)), seen = countOf([...all, G.dora, ...G.my, ...G.his].map(kindOf)), best = Math.min(...[...info.values()].map(v => v.sh));
+  for (const [k, v] of info) { c[k]--; v.u = 0; for (let d = 0; d < 34; d++) if (seen[d] < 4 && c[d] < 4) { c[d]++; if (shanten(c) < v.sh) v.u += 4 - seen[d]; c[d]--; } c[k]++; }
+  const keep = k => Math.min(6, lvOf(k)) * .8 + (k === doraOf(kindOf(G.dora)) ? 5 : 0);
+  if (G.ri[1] && best >= 2) { const i = all.map((_, i) => i).sort((a, b) => danger(G, all[a]) - danger(G, all[b]) || info.get(kindOf(all[a])).sh - info.get(kindOf(all[b])).sh || info.get(kindOf(all[b])).u - info.get(kindOf(all[a])).u)[0]; return { i, safe: !danger(G, all[i]) }; }
+  let i = -1, top = -1e9; all.forEach((x, j) => { const k = kindOf(x), v = info.get(k); if (v.sh !== best) return; const p = v.u - keep(k) - (isRed(x) ? 5 : 0) + (isZ(k) && c[k] === 1 ? 1 : 0); if (p > top) { top = p; i = j; } });
+  return { i, safe: false };
+}
 async function myTurn(G, id) {
   const all = [...G.hand, id], ks = all.map(kindOf), c = countOf(ks), info = new Map();
   if (winEval(G, 0, id, true)) { S.gold(); buzz(60); if (await ask('ツモ', '上がらない')) return { tsumo: true }; }
@@ -948,6 +968,7 @@ async function myTurn(G, id) {
   const swapBtn = !G.full || G.wall.length < 6 ? '' : `<button class="sub-btn" id="swap" ${swapCost(G) > rec.money ? 'disabled' : ''}>すり替え<small>${swapCost(G)}両 / ${rec.money}両</small></button>`, best = Math.min(...[...info.values()].map(v => v.sh)), tp = i => info.get(ks[i]).waits.length > 0, canRi = G.left[0] > 0 ;
   const doras = all.filter(i => kindOf(i) === doraOf(kindOf(G.dora))).length + all.filter(isRed).length;
   const without = i => { const h = [...all]; h.splice(i, 1); return h.sort(byId); };
+  const tip = rec.as ? advise(G, all, info) : null;
   const cells = i => [$('hand').children[i], i === 13 ? $('zoom').lastElementChild.children[0] : $('zoom').children[i]];
   return new Promise(res => {
     const end = v => { if (!TURN) return; TURN = null; foot(''); res(v); };
@@ -958,7 +979,7 @@ async function myTurn(G, id) {
         $('waits').innerHTML = waitsHtml(G2, canRi ? true : undefined);
         if (canRi) riichiButton('<button class="sub-btn" id="cut">切るだけ</button>').then(() => end({ cut: all[i], riichi: true })); else foot('<button class="big-btn" id="cut"><span>切る</span></button>');
       } else {
-        $('waits').innerHTML = `<div class="note">${best === 0 ? '下が青い牌を切るとテンパイ' : v.sh > best ? `これを切ると遠くなる テンパイまであと${v.sh}枚` : `テンパイまであと${v.sh}枚`}${doras ? `<b>ドラ${doras}枚</b>` : ''}</div>`;
+        $('waits').innerHTML = `<div class="note">${best === 0 ? '下が青い牌を切るとテンパイ' : v.sh > best ? `これを切ると遠くなる テンパイまであと${v.sh}枚` : `テンパイまであと${v.sh}枚`}${tip && best > 0 ? `<em>${G.ri[1] && !danger(G, all[i]) ? '安全な牌' : v.sh === best ? `手が進む牌 残り${v.u}枚` : ''}${tip.i === i || kindOf(all[tip.i]) === ks[i] ? '<i>おすすめ</i>' : ''}</em>` : ''}${doras ? `<b>ドラ${doras}枚</b>` : ''}</div>`;
         foot(swapBtn + '<button class="big-btn" id="cut"><span>切る</span></button>');
       }
       if ($('swap')) $('swap').onclick = () => TURN && end({ swap: i });
@@ -968,6 +989,7 @@ async function myTurn(G, id) {
     /* 最初に選んでおく牌: テンパイできるなら一番待ちが多くなる牌、それ以外は引いた牌 */
     let first = 13;
     if (best === 0) { const n = i => { const G2 = { ...G, hand: without(i), waits: info.get(ks[i]).waits }; return chance(G2).left.reduce((a, b) => a + b, 0); }; let m = -1; all.forEach((_, i) => { if (tp(i) && n(i) > m) { m = n(i); first = i; } }); const { z, w, n: q } = zoomView(); if (first < 13) z.scrollLeft = (first + .5 - q / 2) * w; if (m >= 0 && !G.told) { G.told = true; S.blue(); buzz(30); } }
+    if (tip) { if (best === 0 && first < 14 && tp(first)) tip.i = first; cells(tip.i).forEach(e => e.classList.add('tip')); if (G.ri[1]) all.forEach((x, i) => { if (!danger(G, x)) cells(i).forEach(e => e.classList.add('safe')); }); }
     TURN.pick(first);
   });
 }
@@ -1226,9 +1248,11 @@ $('snd').onclick = () => { A.on = !A.on; if (A.out) A.out.gain.value = A.on ? .7
 $('recb').onclick = () => {
   const c = n => rec[n][1] ? `${rec[n][1]}回中 ${rec[n][0]}回` : 'まだなし';
   $('rt').innerHTML = [['打った局', rec.rounds], ['上がり', rec.wins], ['相手に上がられた', rec.losses], ['持ち点', fmt(Math.max(0, rec.me))], ['最高点', fmt(rec.best) + '点'], ['削った点の合計', fmt(rec.total) + '点'], ['牌レベルの合計', Object.values(rec.lv).reduce((a, b) => a + b, 0)], ['指でめくった', rec.drag], ['タップで飛ばした', rec.skip], ['青が当たった', c('blue')], ['赤が当たった', c('red')], ['金が当たった', c('gold')], ['相手の震えが当たった', c('shake')], ['裏ドラの赤が乗った', c('ura')], ['泣きの1枚が当たった', c('cry')], ['崩壊ラッシュ', rec.rushes + '回'], ['ラッシュ最高', fmt(rec.rushBest) + '点']].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  $('as').innerHTML = `<span>捨て牌アシスト ${rec.as ? 'あり' : 'なし'}</span>`;
   $('fx').innerHTML = `<span>演出 ${rec.fx ? 'あり' : 'なし'}(次の局から)</span>`;
   $('rec').classList.add('on');
 };
+$('as').onclick = () => { rec.as = !rec.as; save(); $('recb').onclick(); };
 $('fx').onclick = () => { rec.fx = !rec.fx; save(); $('recb').onclick(); };
 $('recx').onclick = () => $('rec').classList.remove('on');
 document.addEventListener('visibilitychange', () => { if (A.ctx) document.hidden ? A.ctx.suspend() : A.ctx.resume(); });
@@ -1250,7 +1274,7 @@ async function finale() {
   await v;
 }
 async function main() {
-  if (broken() >= BREAKS.length) { newLap(); save(); }
+  setFoe(); if (broken() >= BREAKS.length) { newLap(); save(); }      // 倒した直後に閉じた時の続き
   drawBoss(); if (rec.r) { $('start').innerHTML = `<span>続きから(${rec.r + 1}局目)</span>`; $('fresh').style.display = ''; }
   await new Promise(res => { $('start').onclick = () => { S.tap(); res(); }; $('fresh').onclick = () => { S.tap(); resetRun(); res(); }; $('trank').onclick = () => rankView(); }); $('title').remove();
   for (;;) { if (rec.r >= RUN) await finale(); await round(); }
